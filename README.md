@@ -1,0 +1,309 @@
+# Whale 디자인 색상 레퍼런스
+
+네이버 웨일(Whale) 브라우저 공식 사이트에서 실제로 쓰는 디자인 토큰을 정리한 문서입니다.
+
+> **출처와 주의사항**
+> - 웨일 전용 공식 브랜드 가이드는 공개되어 있지 않습니다. 아래 값은 공식 사이트 CSS에서 추출했습니다.
+>   - https://whale.naver.com/ko/
+>   - https://shared-whale.pstatic.net/home2/assets/index-JBR-7Y91.css
+> - 추출일: 2026-12-11. 사이트가 개편되면 값이 바뀔 수 있습니다.
+> - 토큰 하나에 값이 두 개 정의된 경우는 명도를 보고 라이트/다크 쌍으로 판단했습니다. 테마 범위(scope)는 따로 확인하지 않았습니다.
+
+---
+
+## 1. 배경 (Surface)
+
+| 용도 | 토큰 | Light | Dark |
+|---|---|---|---|
+| 페이지와 툴바 기본 배경 | `--skin-toolbar-type-2-surface` | `#FFFFFF` | - |
+| 검색창 배경 | `--skin-toolbar-type-2-search-surface` | `#E9EDF3` | - |
+| 검색창 라운드 버튼 | `--skin-toolbar-type-2-search-roundbtn` | `#FFFFFF` | - |
+| 푸터 배경 | `--landing-footer-bg` | `#F5F5F5` | - |
+| 스크롤 시 헤더 | `--landing-header-scrolled-bg` | `rgba(255,255,255,.72)` | - |
+| 다크 카드 배경 | `--landing-security-card-back-bg` | - | `#1A1A1A` |
+| 모바일 보조 표면 | `--color-system-surface-variant-mobile` | `#F3F5F6` | `#0F0F0F` |
+| AI 표면 | `--color-ai-surface` | `#FFFFFF` | `#202020` |
+| AI 입력창 표면 | `--color-ai-inputbox-surface` | `#F2F3F4` | `#2C2C2C` |
+| AI 검색바 | `--color-ai-searchbar` | `#EAECF2` | `#363638` |
+| 오버레이 | `--landing-overlay` | `rgba(0,0,0,.4)` | - |
+| Hover 배경 | `--landing-hover-bg` | `rgba(0,0,0,.06)` | - |
+
+**요약:** 기본 배경은 흰색 `#FFFFFF`입니다. 검색창 같은 강조 영역에는 차가운 회색 `#E9EDF3`을 쓰고, 다크 모드는 `#0F0F0F`~`#202020` 계열을 씁니다.
+
+---
+
+## 2. Primary Blue (포인트 컬러)
+
+CTA 버튼, 링크, 선택 상태에 쓰입니다. CSS에서 가장 많이 쓰인 유채색입니다.
+
+| 단계 | 값 | 비고 |
+|---|---|---|
+| primary-10 | `#001551` | |
+| primary-30 | `#0039B4` | |
+| primary-40 | `#0B4EE6` | 링크 텍스트 (라이트) |
+| primary-45 | `#275CF3` | |
+| **primary-50** | **`#3869FF`** | **메인 CTA (다운로드 버튼)** |
+| primary-55 | `#537AFF` | |
+| primary-60 | `#5E8FEB` | |
+
+| 용도 | 토큰 | 값 |
+|---|---|---|
+| 다운로드 버튼 배경 | `--landing-primary-download-bg` | `#3869FF` |
+| 다운로드 버튼 hover | `--landing-primary-download-hover` | `#2D5AE0` |
+| 다운로드 버튼 텍스트 | `--landing-primary-download-on` | `#FFFFFF` |
+| 링크 (Light / Dark) | `--color-ai-link-text` | `#0B4EE6` / `#5782FF` |
+| 검색 선택 라인 | `--skin-toolbar-type-2-search-dual-selected-line` | `#386AFF` |
+| 검색 선택 배경 | `--skin-toolbar-type-2-search-dual-selected` | `#386AFF26` |
+
+---
+
+## 3. Whale Green (브랜드 고유 팔레트)
+
+네이버 그린(`#03C75A`)과는 다른 청록 계열입니다.
+
+| 단계 | 값 |
+|---|---|
+| whalegreen-10 | `#003731` |
+| whalegreen-30 | `#006B5F` |
+| whalegreen-40 | `#008678` |
+| whalegreen-45 | `#009485` |
+| **whalegreen-50** | **`#00A392`** |
+| whalegreen-55 | `#26B09F` |
+
+Opacity 변형: `#00A39219` (10%), `#00A39233` (20%), `#00A39260` (38%), `#00A3927F` (50%)
+
+---
+
+## 4. 텍스트 (On Surface)
+
+| 용도 | 토큰 | 값 |
+|---|---|---|
+| 본문 텍스트 | `--landing-on-surface` | `#1A1A1A` |
+| 보조 텍스트 | `--landing-on-surface-variant` | `#555555` |
+| 법적 고지와 비활성 | `--landing-legal-muted` | `#777777` |
+| 저작권 표기 | `--landing-copyright-muted` | `#AAAAAA` |
+| 툴바 아이콘 | `--skin-toolbar-type-2-on-surface-icon` | `#3E3E40` |
+| AI 텍스트 (Light / Dark) | `--color-ai-on-surface` | `#131414` / `#FFFFFFF4` |
+| 구분선 | `--landing-separator` | `rgba(0,0,0,.08)` |
+| 툴바 라인 | `--skin-toolbar-type-2-line` | `#0000002E` |
+
+---
+
+## 5. Neutral 스케일
+
+| 단계 | 값 | 단계 | 값 |
+|---|---|---|---|
+| neutral-0 | `#000000` | neutral-45 | `#6A6A6A` |
+| neutral-4 | `#0F0F0F` | neutral-65 | `#9E9E9E` |
+| neutral-9 | `#191919` | neutral-70 | `#ABABAB` |
+| neutral-12 | `#1F1F1F` | neutral-78 | `#C1C1C1` |
+| neutral-14 | `#242424` | neutral-80 | `#C6C6C6` |
+| neutral-15 | `#262626` | neutral-90 | `#E2E2E2` |
+| neutral-18 | `#2C2C2C` | neutral-92 | `#E9E9E9` |
+| neutral-21 | `#333333` | neutral-95 | `#F0F0F0` |
+| neutral-24 | `#393939` | neutral-97 | `#F7F7F7` |
+| neutral-29 | `#444444` | neutral-98 | `#FAFAFA` |
+| neutral-34 | `#505050` | neutral-100 | `#FFFFFF` |
+
+---
+
+## 6. 시맨틱 컬러
+
+| 의미 | 10 | 30 | 40 | 45 | **50** | 55 |
+|---|---|---|---|---|---|---|
+| Error | `#410002` | `#93000A` | `#BC1217` | `#CF2322` | **`#E1322D`** | `#F33F38` |
+| Warning | `#6A3B00` | `#AF6500` | `#D47B00` | `#E78600` | **`#FA9200`** | `#FFA444` |
+| Positive | `#002109` | `#005322` | `#006E2F` | `#007E37` | **`#008A3D`** | `#1F9748` |
+
+---
+
+## 7. 기능별 컬러
+
+| 기능 | 30 | 40 | 45 | **50** | 55 |
+|---|---|---|---|---|---|
+| Bookmark (북마크) | `#BA7C00` | `#DD9400` | `#EEA100` | **`#FFAE17`** | `#FFC165` |
+| Scrapbook (스크랩북) | `#B7202C` | `#DA3B41` | `#EC484D` | **`#FF5659`** | `#FF706F` |
+| Toolbox (도구모음) | `#0054B3` | `#1E6CDA` | `#3279E7` | **`#4285F4`** | `#5894FF` |
+| Secret (시크릿 모드) | `#00061E` | `#0D1E44` | `#19284F` | **`#25345B`** | `#303F66` |
+| Purple | - | `#6A39DF` | - | **`#7E58FA`** | - |
+
+참고 단계: bookmark-10 `#784F00`, scrapbook-10 `#68000F`, secret-60 `#364468`
+
+---
+
+## 8. 참고: 네이버 기업 컬러
+
+| 이름 | 값 | 비고 |
+|---|---|---|
+| NAVER Green | `#03C75A` | 네이버 공식 브랜드 가이드 기준 (RGB 3 199 90, PANTONE 2270C) |
+
+웨일 CSS에서는 `--color-point-search-engine-naver` (검색엔진 포인트 색)로만 쓰이고, 웨일 UI의 주색은 아닙니다.
+출처: https://navercorp.com/company/brandGuide
+
+---
+
+## 9. CSS 변수 스니펫 (핵심 토큰)
+
+```css
+:root {
+  /* Surface */
+  --whale-surface: #FFFFFF;
+  --whale-surface-search: #E9EDF3;
+  --whale-surface-footer: #F5F5F5;
+  --whale-surface-dark: #1A1A1A;
+
+  /* Primary */
+  --whale-primary: #3869FF;
+  --whale-primary-hover: #2D5AE0;
+  --whale-primary-link: #0B4EE6;
+  --whale-on-primary: #FFFFFF;
+
+  /* Brand */
+  --whale-green: #00A392;
+
+  /* Text */
+  --whale-on-surface: #1A1A1A;
+  --whale-on-surface-variant: #555555;
+  --whale-muted: #777777;
+  --whale-separator: rgba(0, 0, 0, .08);
+
+  /* Semantic */
+  --whale-error: #E1322D;
+  --whale-warning: #FA9200;
+  --whale-positive: #008A3D;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --whale-surface: #202020;
+    --whale-surface-search: #363638;
+    --whale-primary-link: #5782FF;
+    --whale-on-surface: #FFFFFFF4;
+  }
+}
+```
+
+> 다크 모드 블록은 위에서 확인한 라이트/다크 쌍 토큰을 조합한 예시입니다. 웨일 사이트의 다크 테마를 그대로 옮긴 값은 아닙니다.
+
+### 사이트에서 추가로 쓴 웨일 토큰
+
+README 표에는 없지만 웨일 사이트 CSS에 실제로 있는 토큰입니다.
+
+| 값 | 웨일 사이트 토큰 | 사이트 용도 |
+|---|---|---|
+| `#E7EDFF` | `--color-ai-chip-primary` (Light) | 이용 단계 카드, 정보 카드, 칩 배경 |
+| `#3869FF0F` | `--color-ai-hovered-primary` | Primary 옅은 배경 |
+| `#3869FF26` | `--color-ref-primary-opacity-15` | 입력창 포커스 링 |
+| `#FFF8E1` | `--landing-security-clean-start` | 혜택 카드(노랑), 안내 박스 배경 |
+| `#FFFFFFCC` | `--color-ref-white-opacity-80` | 어두운 배경 위 보조 텍스트 |
+
+---
+
+## 10. 정적 사이트 (`site/`)
+
+위 색상 토큰을 적용한 웨일페이 정적 웹사이트입니다. 기능 없이 HTML/CSS로만 만들었습니다.
+
+| 파일 | 페이지 |
+|---|---|
+| `index.html` | 홈 (데스크톱: 좌측 서비스 소개 패널 + 480px 앱 컬럼) |
+| `info.html` | 이용안내 (7단계 절차 + FAQ 요약) |
+| `faq.html` | 자주 묻는 질문 (카테고리 아코디언) |
+| `notice.html` | 공지사항 목록 |
+| `brand.html` / `company.html` | 브랜드소개 / 회사소개 |
+| `partnership.html` | 제휴문의 폼 (전송 기능 없음) |
+| `required-documents.html` | 비용유형별 구비서류 |
+| `terms.html` / `personal.html` / `third-party.html` | 약관류 (조항 골격만, 본문 OOO) |
+| `menu.html` / `login.html` | 전체 메뉴 / 로그인 화면 |
+| `css/style.css` | 공통 스타일 (Whale 토큰) |
+| `js/main.js` | 홈 롤링 요소 (배너 자동 롤링, 영상 Q&A 이동, 혜택 카드 버튼, 후기 무한 흐름) |
+| `css/promo.css` / `js/promo.js` | 좌측 서비스 소개 패널 (1280px 이상) 스타일과 롤링 (대표 문구 키워드 순환, 이용 단계 자동 하이라이트) |
+
+- 실행: `cd site && python3 -m http.server 8000` 후 http://localhost:8000
+- 좌측 패널은 화면 높이에 고정되고 패널 안에서 따로 스크롤됩니다. 7개 섹션: 대표 문구, 포인트, 대화형 활용 예, 인터뷰 영상, 이용 단계, 가이드 카드, 자금 흐름.
+- 좌측 패널 대표 비주얼 사진은 `site/images/hero/visual01.jpg` ~ `visual05.jpg` 에 넣으면 자동으로 표시됩니다 (세로형, 약 340×640px 권장). 파일이 없으면 그린 배경과 설명 글자가 보입니다.
+
+  | 파일 | 장면 | 함께 바뀌는 계약 카드 / 비용 유형 |
+  |---|---|---|
+  | `visual01.jpg` | 상가 건물 외관 | OO상가 101호 임대료 / 임대·관리 |
+  | `visual02.jpg` | 매장 인테리어 공사 | 매장 인테리어 잔금 / 공사·이사 |
+  | `visual03.jpg` | 직원과 함께 일하는 매장 | 12월 직원 급여 / 인건비 |
+  | `visual04.jpg` | 물류·매입 창고 | OO상사 매입대금 / 거래대금 |
+  | `visual05.jpg` | 학원 강의실 | OO학원 수강료 / 교육 |
+
+  휴대폰(250×530)은 CSS로 그린 최신 스마트폰 모양입니다: 메탈 프레임(`.pa-phone`), 측면 버튼(`::before/::after`), 검은 베젤(`.pa-phone-screen`), 다이내믹 아일랜드(`.pa-island`), 9:41 상태 표시줄(`.pa-status`), 홈 인디케이터(`.pa-home`). 사진은 세로 비율이라 기존 680×1280 파일이 그대로 맞습니다.
+  휴대폰 화면 위쪽에는 장면마다 웨일페이 푸시 알림(`.pa-push`)이 사진이 바뀐 뒤 약 0.5초 늦게 위에서 내려옵니다. 알림 문구는 `index.html` 의 `.pa-push` 5개에서 고칩니다.
+
+  사진은 직접 촬영했거나 상업적 사용이 허용된 것만 쓰세요. 다른 회사 사이트의 이미지는 쓰지 않습니다.
+
+  현재 들어간 사진 (Unsplash 무료 라이선스, 2026-12-11 내려받음, 680×1280 크롭):
+
+  | 파일 | 작가 | 원본 |
+  |---|---|---|
+  | `visual01.jpg` | Phil Desforges | https://unsplash.com/photos/ow1mML1sOi0 |
+  | `visual02.jpg` | Steffen Lemmerzahl | https://unsplash.com/photos/QhPvnuMvtEE |
+  | `visual03.jpg` | Brent Gorwin | https://unsplash.com/photos/vhQUnmnOLys |
+  | `visual04.jpg` | Ruchindra Gunasekara | https://unsplash.com/photos/GK8x_XCcDZg |
+  | `visual05.jpg` | Rubén Rodriguez | https://unsplash.com/photos/IXTvnOOSTyU |
+
+- 홈 메인 배너는 사진 롤링 대신 **웨일페이 로고 인트로**(`css/intro.css`) 한 장입니다. 약 4.5초 동안 재생된 뒤 마지막 장면(W 마크 + 웨일페이 + 문구)을 2.5초 보여 주고, 살짝 사라졌다가 처음부터 다시 재생합니다(한 바퀴 약 7.5초). 애니메이션은 CSS이고, 반복은 `js/intro.js` 가 맡습니다. 멈춰 있는 시간은 `data-intro-loop`(ms)로 바꿉니다. 모션 줄이기 설정이면 마지막 장면만 보입니다. 클릭하면 `brand.html`로 갑니다.
+  - 흐름: 가까이서 흐릿한 3D 링 → 회전하며 멀어짐 → 정면 정착 → 링 구멍이 채워지며 W 마크 → 마크가 왼쪽으로, "웨일페이" 글자 등장 → 문구
+  - 링 두께는 `.intro-ring i` 12장을 1.3px 간격으로 겹쳐 표현합니다. 크기는 `.intro-banner`의 `--mark`, `--intro-font` 로 조절합니다.
+  - 아래 표의 배너 사진 4장은 현재 화면에 쓰이지 않지만 파일은 남겨 두었습니다.
+- 홈 배너와 인터뷰 영상 썸네일도 사진입니다 (Unsplash 무료 라이선스, 2026-12-11 내려받음). 사진 위에는 어두운 막(`.ph.photo::before`)을 깔아 흰 글자가 읽히게 했고, 썸네일의 재생 버튼은 모양만 있습니다.
+
+  | 파일 | 자리 | 작가 | 원본 |
+  |---|---|---|---|
+  | `images/banner/banner-transfer.jpg` | 배너 1 · 365일 당일 송금 | Emiliano Cicero | https://unsplash.com/photos/H8vNrTpzReM |
+  | `images/banner/banner-points.jpg` | 배너 2 · 이용료 적립 | Towfiqu barbhuiya | https://unsplash.com/photos/HNPrWOH2Z8U |
+  | `images/banner/banner-review.jpg` | 배너 3 · 빠른 심사 | 2H Media | https://unsplash.com/photos/3q4V539j_bw |
+  | `images/banner/banner-chat.jpg` | 배너 4 · 챗봇 상담 | Gilles Lambert | https://unsplash.com/photos/pb_lF8VWaPU |
+  | `images/interview.jpg` | 인터뷰 영상 썸네일 (2곳) | Ellicia | https://unsplash.com/photos/24HcJhf0u6M |
+- 롤링은 마우스를 올리거나 터치하면 멈추고, OS에서 '동작 줄이기'를 켜면 자동 롤링과 후기 흐름이 꺼집니다.
+- 이미지 자리는 모두 자리표시자(`.ph`)입니다. 실제 이미지로 바꿔 넣으면 됩니다.
+- 회사 정보, 이용료율, 외부 상표(앱스토어, 소셜 로그인, 메신저, 수상 로고)는 `OOO`로 비워 두었습니다.
+- 홈 후기 카드는 레이아웃 확인용 예시입니다. 실제 후기를 받기 전에는 공개하지 마세요.
+
+### 색상 적용 규칙
+
+| 역할 | 색상 | 적용 위치 |
+|---|---|---|
+| 브랜드 면적 | Whale Green `#008678` → `#006B5F` / `#003731` 그라디언트 | 이용안내·회사소개 상단 배너, 브랜드 로고 박스 |
+| 브랜드 포인트 | `#00A392` (로고, 인디케이터), `#008678` (흰 글씨가 올라가는 바·번호) | 로고, 영상 Q&A 바, 단계 번호, 페이지네이션, 탭바 선택 |
+| 브랜드 옅은 배경 | `#00A39219`, `#00A39233` | 이미지 자리표시자, 단계 카드, 정보 카드, 서류 칩 |
+| 행동 유도 (CTA) | Primary Blue `#3869FF` / hover `#2D5AE0` | 버튼, 입력창 포커스 (웨일 사이트와 같은 규칙) |
+
+- `#00A392` 위의 흰 글씨는 대비가 3.16:1이라 큰 글씨에만 씁니다. 작은 흰 글씨 배경에는 `#008678`(4.49:1)이나 `#006B5F`(6.43:1)를 씁니다.
+
+## 10-1. "이럴 때 쓰는 웨일페이" 노트북 장면
+
+좌측 패널 3번 섹션은 노트북 장면입니다(`css/scene.css`, CSS만 사용).
+
+- 구성: pa-hero 와 같은 연한 그린·블루 배경, 밝은 받침대(흰 윗면·결·옅은 그린 대각선 그림자), 노트북(베젤·카메라·힌지 받침)
+- 화면 안에는 웨일페이 페이지(상단 바 + 제목 + 대화 말풍선)를 92%로 축소해 넣고, 18초 주기로 천천히 끝까지 내려갔다가 다시 올라옵니다. 마우스를 올리면 멈춥니다.
+- 대화 문구는 `index.html` 의 `.pa-screen-page` 안 말풍선에서 고칩니다. 내용 길이가 바뀌어도 끝까지 스크롤됩니다.
+- 화면 크기는 `.pa-stage` 의 `--screen-w`, `--screen-h`, 축소율은 `--zoom` 으로 조절합니다.
+- 모션 줄이기 설정이면 자동 스크롤 대신 화면 안을 직접 스크롤할 수 있습니다.
+- 참고 영상(외부 Vimeo)은 다른 회사 사이트가 담긴 영상이라 넣지 않고, 연출만 참고해 새로 그렸습니다.
+
+## 11. 웨일 아이콘
+
+사이트의 이모지는 모두 웨일페이 전용 아이콘 세트로 바꿨습니다. 37종이 `site/images/icons.svg` 한 파일(SVG 스프라이트)에 들어 있고, 전체 목록은 브랜드 소개 페이지(`brand.html`)에서 볼 수 있습니다.
+
+| 규칙 | 값 |
+|---|---|
+| 그리드 | 24×24 |
+| 외곽선 | 1.8px, 둥근 끝, `currentColor` (기본 `--whale-green-deep`) |
+| 면 | `--wi-fill` (기본 `--whale-green-tint-strong`) |
+| 표식 | 오른쪽 위 파란 물방울 `--wi-accent` (기본 `--primary`): 고래가 뿜는 물줄기. 고래 아이콘만 머리 위에 둠 |
+| 크기 | `1em`: 감싼 요소의 `font-size` 를 따름 |
+
+사용법:
+
+```html
+<svg class="wi" aria-hidden="true"><use href="images/icons.svg#wi-card"/></svg>
+```
+
+- 색은 감싼 요소에서 `color`, `--wi-fill`, `--wi-accent`, `--wi-bg` 로 바꿉니다 (예: `.brand-hero .ph .wi`).
+- 아이콘 추가와 수정은 `site/images/build_icons.py` 의 `ICONS` 에서 한 뒤 `python3 site/images/build_icons.py site/images/icons.svg` 로 다시 만듭니다.
+- 리뷰 별점(★)은 의미가 다른 기호라 그대로 두었습니다.
+- 스프라이트를 외부 파일로 참조하므로 `file://` 로 직접 열면 아이콘이 보이지 않습니다. 로컬 서버로 여세요.

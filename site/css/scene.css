@@ -1,0 +1,135 @@
+/* =========================================================
+   좌측 패널 3. "이럴 때 쓰는 웨일페이" 노트북 장면
+   연한 그린·블루 배경(pa-hero 와 동일) + 밝은 받침대 + 대각선 그림자 위에 노트북을 두고,
+   화면 안의 웨일페이 페이지가 천천히 스크롤된다. (CSS만 사용)
+   ========================================================= */
+.pa-scene {
+  padding: 0;
+  overflow: hidden;
+}
+.pa-scene > .pa-link { margin: 0; padding: 18px 0 20px; }
+
+.pa-stage {
+  --screen-w: 456px;
+  --screen-h: 285px;
+  --zoom: .92;
+
+  position: relative;
+  height: 540px;
+  overflow: hidden;
+  /* pa-hero 와 같은 배경 */
+  background:
+    radial-gradient(circle at 85% 20%, var(--whale-green-tint-strong), transparent 55%),
+    linear-gradient(160deg, var(--whale-green-tint), var(--surface-primary-tint));
+}
+
+/* ---------- 받침대: 윗면 + 앞면 + 대각선 그림자 ---------- */
+.pa-pedestal {
+  position: absolute; left: 0; right: 0; top: 410px; bottom: 0;
+  background:
+    linear-gradient(180deg, var(--surface) 0 6px, var(--line) 6px 9px, transparent 9px),
+    linear-gradient(180deg, var(--surface-tile), var(--surface-search));
+}
+.pa-pedestal::before {
+  /* 콘크리트 결 */
+  content: "";
+  position: absolute; inset: 9px 0 0;
+  background: repeating-linear-gradient(97deg, rgba(255, 255, 255, .35) 0 2px, transparent 2px 7px);
+}
+.pa-pedestal::after {
+  /* 노트북 오른쪽에서 왼쪽 아래로 떨어지는 그림자 */
+  content: "";
+  position: absolute; inset: 0;
+  background: linear-gradient(180deg, rgba(0, 55, 49, .14), rgba(0, 55, 49, .06));
+  clip-path: polygon(52% 0, 100% 0, 100% 100%, 8% 100%);
+}
+
+/* ---------- 노트북 ---------- */
+.pa-laptop {
+  position: absolute; left: 50%; top: 88px; z-index: 1;
+  width: calc(var(--screen-w) + 24px);
+  transform: translateX(-50%);
+}
+.pa-laptop-lid {
+  position: relative;
+  padding: 12px 12px 16px;
+  border-radius: 16px 16px 4px 4px;
+  background: var(--surface-dark);
+  box-shadow:
+    inset 0 0 0 1.5px var(--on-surface-variant),
+    0 18px 40px rgba(0, 55, 49, .22);
+}
+.pa-laptop-cam {
+  position: absolute; top: 5px; left: 50%;
+  width: 4px; height: 4px;
+  border-radius: 50%;
+  background: var(--on-surface-variant);
+  transform: translateX(-50%);
+}
+.pa-laptop-screen {
+  position: relative;
+  width: var(--screen-w);
+  height: var(--screen-h);
+  overflow: hidden;
+  border-radius: 3px;
+  background: var(--surface);
+}
+.pa-laptop-base {
+  position: relative;
+  left: -14px;
+  width: calc(100% + 28px);
+  height: 12px;
+  border-radius: 2px 2px 12px 12px;
+  background: linear-gradient(180deg, var(--muted-light), var(--muted) 60%, var(--on-surface-variant));
+  box-shadow: 0 6px 12px rgba(0, 55, 49, .2);
+}
+.pa-laptop-base::before {
+  /* 화면을 여는 홈 */
+  content: "";
+  position: absolute; top: 0; left: 50%;
+  width: 70px; height: 4px;
+  border-radius: 0 0 6px 6px;
+  background: var(--on-surface-variant);
+  transform: translateX(-50%);
+}
+
+/* ---------- 화면 속 페이지: 축소해서 보여 주고 위아래로 스크롤 ---------- */
+.pa-screen-zoom {
+  width: calc(var(--screen-w) / var(--zoom));
+  transform: scale(var(--zoom));
+  transform-origin: top left;
+}
+.pa-screen-page {
+  padding: 0 22px 26px;
+  animation: pa-screen-scroll 18s ease-in-out infinite;
+}
+.pa-scene:hover .pa-screen-page { animation-play-state: paused; }
+.pa-screen-page .pa-title { margin-top: 26px; }
+.pa-screen-nav {
+  display: flex; align-items: center; justify-content: space-between;
+  margin: 0 -22px;
+  padding: 12px 22px;
+  border-bottom: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--muted);
+  font-size: 12px;
+}
+.pa-screen-logo { display: flex; align-items: center; gap: 6px; color: var(--on-surface); font-size: 15px; font-weight: 800; }
+.pa-screen-logo b {
+  display: grid; place-items: center;
+  width: 22px; height: 22px;
+  border-radius: 6px;
+  background: var(--whale-green);
+  color: var(--on-primary);
+  font-size: 13px;
+}
+@keyframes pa-screen-scroll {
+  0%, 10%   { transform: translateY(0); }
+  80%, 90%  { transform: translateY(calc(-100% + var(--screen-h) / var(--zoom))); }
+  100%      { transform: translateY(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pa-screen-page { animation: none; }
+  .pa-laptop-screen { overflow-y: auto; }
+}

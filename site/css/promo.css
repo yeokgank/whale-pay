@@ -1,0 +1,308 @@
+/* =========================================================
+   좌측 서비스 소개 패널 (데스크톱 1280px 이상에서만 보임)
+   색상 토큰은 style.css :root 를 그대로 쓴다
+   ========================================================= */
+
+/* 패널은 화면 높이에 고정하고 안에서 따로 스크롤한다 (페이지 길이는 앱 컬럼을 따른다) */
+.promo-aside {
+  position: sticky;
+  top: 0;
+  align-self: flex-start;
+  height: 100vh;
+  gap: 20px;
+  padding-top: 24px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+}
+/* 고정 높이 flex 컨테이너라 자식이 눌려 줄어들지 않게 한다 */
+.promo-aside > * { flex-shrink: 0; }
+
+/* ---------- 공통 블록 ---------- */
+.pa-block {
+  padding: 36px 32px;
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  box-shadow: 0 0 0 1px var(--separator);
+}
+.pa-title { font-size: 24px; font-weight: 800; letter-spacing: -0.5px; line-height: 1.35; text-align: center; }
+.pa-title em { color: var(--whale-green-strong); font-style: normal; }
+.pa-sub { margin-top: 8px; font-size: 14px; color: var(--on-surface-variant); text-align: center; }
+.pa-link { display: block; margin-top: 20px; font-size: 14px; font-weight: 700; color: var(--whale-green-strong); text-align: center; }
+.pa-link:hover { color: var(--whale-green-deep); text-decoration: underline; }
+.promo-aside .video-card { margin-top: 20px; }
+
+/* ---------- 1. 히어로 ---------- */
+.pa-hero {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 280px;
+  gap: 16px 20px;
+  align-items: center;
+  padding: 36px 32px 28px;
+  overflow: hidden;
+  border-radius: var(--radius-lg);
+  background:
+    radial-gradient(circle at 85% 20%, var(--whale-green-tint-strong), transparent 55%),
+    linear-gradient(160deg, var(--whale-green-tint), var(--surface-primary-tint));
+}
+.pa-eyebrow { display: inline-block; padding: 4px 10px; border-radius: 999px; background: var(--surface); color: var(--whale-green-deep); font-size: 12px; font-weight: 700; }
+.pa-hero h2 { margin-top: 14px; font-size: 30px; font-weight: 900; letter-spacing: -1px; line-height: 1.3; }
+.pa-hero-copy > p:last-child { margin-top: 14px; font-size: 14px; color: var(--on-surface-variant); line-height: 1.7; }
+
+/* 헤드라인 키워드 롤링: 겹쳐 둔 단어를 차례로 보여 준다 */
+.pa-rotator { display: inline-grid; }
+.pa-rotator > span {
+  grid-area: 1 / 1;
+  justify-self: start;
+  white-space: nowrap;
+  opacity: 0;
+  transform: translateY(40%);
+  transition: opacity .4s ease, transform .4s ease;
+}
+.pa-rotator > span.is-active { opacity: 1; transform: none; }
+.pa-rotator > span.is-leaving { opacity: 0; transform: translateY(-40%); }
+/* 키워드 형광펜 밑줄 */
+.pa-rotator mark {
+  background: linear-gradient(transparent 68%, var(--whale-green-tint-strong) 68%);
+  color: var(--whale-green-strong);
+}
+
+/* 히어로 비주얼: 휴대폰(사진 슬라이드) + 뒤쪽 카드 + 계약 카드 + 비용 유형 세로 롤링 */
+.pa-visual { position: relative; width: 280px; height: 636px; }
+
+.pa-card-back {
+  position: absolute; top: 116px; right: -20px;
+  width: 128px; height: 236px;
+  padding: 14px 12px;
+  border-radius: 14px;
+  background: linear-gradient(150deg, var(--whale-green-light), var(--whale-green-deep));
+  color: #FFFFFFCC;
+  transform: rotate(8deg);
+  box-shadow: 0 12px 28px rgba(0, 55, 49, .3);
+}
+.pa-card-chip { position: absolute; right: 14px; top: 44px; display: block; width: 26px; height: 20px; border-radius: 4px; background: linear-gradient(135deg, #FFC165, #DD9400); }
+.pa-card-brand { position: absolute; right: 10px; top: 16px; font-size: 10.5px; font-weight: 900; letter-spacing: .5px; color: var(--on-primary); }
+.pa-card-label { position: absolute; right: 12px; bottom: 16px; font-size: 9px; letter-spacing: 2px; }
+
+/* 휴대폰: 얇은 메탈 프레임 + 검은 베젤 + 다이내믹 아일랜드 + 상태 표시줄 + 홈 인디케이터 */
+.pa-phone {
+  position: absolute; top: 0; left: -14px;
+  width: 250px; height: 530px;
+  padding: 3px;
+  border-radius: 48px;
+  background: linear-gradient(135deg, var(--surface-tile), var(--muted-light) 30%, var(--line) 55%, var(--muted) 85%, var(--line));
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, .6),
+    0 30px 60px rgba(0, 0, 0, .25),
+    0 8px 16px rgba(0, 0, 0, .12);
+}
+/* 측면 버튼: 왼쪽 무음·볼륨(그림자로 복제), 오른쪽 전원 */
+.pa-phone::before,
+.pa-phone::after {
+  content: "";
+  position: absolute;
+  width: 3px;
+  background: linear-gradient(90deg, var(--muted), var(--muted-light));
+}
+.pa-phone::before {
+  left: -2px; top: 100px; height: 24px;
+  border-radius: 2px 0 0 2px;
+  box-shadow: 0 42px 0 0 var(--muted), 0 88px 0 0 var(--muted);
+}
+.pa-phone::after { right: -2px; top: 150px; height: 68px; border-radius: 0 2px 2px 0; }
+.pa-phone-screen {
+  position: relative;
+  height: 100%;
+  overflow: hidden;
+  border: 8px solid var(--surface-dark);
+  border-radius: 45px;
+  background: var(--surface-dark);
+}
+.pa-island {
+  position: absolute; top: 8px; left: 50%; z-index: 3;
+  width: 64px; height: 20px;
+  border-radius: 10px;
+  background: var(--surface-dark);
+  transform: translateX(-50%);
+}
+.pa-status {
+  position: absolute; inset: 0 0 auto; z-index: 2;
+  display: flex; align-items: center; justify-content: space-between;
+  height: 38px;
+  padding: 0 18px 0 26px;
+  background: linear-gradient(rgba(0, 0, 0, .38), transparent);
+  color: var(--on-primary);
+  font-size: 12px; font-weight: 700;
+}
+.pa-status-icons { display: flex; align-items: center; gap: 3px; }
+.pa-status-icons svg { display: block; height: 9px; width: auto; fill: currentColor; }
+.pa-home {
+  position: absolute; bottom: 7px; left: 50%; z-index: 2;
+  width: 86px; height: 5px;
+  border-radius: 2px;
+  background: #FFFFFFCC;
+  transform: translateX(-50%);
+}
+
+.pa-photo-track { display: flex; height: 100%; transition: transform .6s ease; }
+
+/* 휴대폰 상단 푸시 알림: 사진이 바뀐 뒤 위에서 내려온다 */
+.pa-push {
+  position: absolute; top: 40px; left: 8px; right: 8px; z-index: 2;
+  display: flex; gap: 6px; align-items: flex-start;
+  padding: 7px 8px;
+  border-radius: 12px;
+  background: #FFFFFFCC;
+  -webkit-backdrop-filter: blur(10px);
+          backdrop-filter: blur(10px);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, .18);
+  color: var(--on-surface);
+  font-size: 11px; line-height: 1.35;
+  opacity: 0;
+  transform: translateY(-130%);
+  transition: transform .45s cubic-bezier(.2, .9, .3, 1.15), opacity .3s;
+}
+.pa-push.is-active { opacity: 1; transform: none; transition-delay: .55s; }
+.pa-push.is-leaving { opacity: 0; transform: translateY(-130%); transition-duration: .3s; }
+.pa-push-icon {
+  flex: 0 0 22px; height: 22px;
+  display: grid; place-items: center;
+  border-radius: 5px;
+  background: var(--whale-green);
+  color: var(--on-primary);
+  font-size: 10px; font-weight: 900;
+}
+.pa-push-body { display: grid; gap: 1px; min-width: 0; }
+.pa-push-head { display: flex; justify-content: space-between; color: var(--muted); font-size: 9px; }
+.pa-push-head b { color: var(--on-surface-variant); font-weight: 700; }
+.pa-push-body strong { font-size: 11.5px; font-weight: 800; }
+/* 사진 파일이 없으면 background-color 가 보인다 */
+.pa-photo {
+  flex: 0 0 100%;
+  display: flex; align-items: flex-start; justify-content: center;
+  padding: 28px 12px 12px;
+  background-color: var(--whale-green-deep);
+  background-size: cover;
+  background-position: center;
+}
+
+/* 계약 카드: 휴대폰 아래에 겹쳐 놓고 차례로 교체 */
+.pa-contracts { position: absolute; top: 404px; left: -6px; width: 250px; height: 116px; }
+.pa-contract {
+  position: absolute; inset: 0;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px;
+  padding: 12px;
+  border-radius: 16px;
+  background: var(--surface);
+  box-shadow: 0 14px 32px rgba(0, 0, 0, .16);
+  text-align: center;
+  opacity: 0;
+  transform: translateX(-24px);
+  transition: opacity .45s ease, transform .45s ease;
+}
+.pa-contract.is-active { opacity: 1; transform: none; }
+.pa-contract.is-leaving { opacity: 0; transform: translateX(24px); }
+.pa-contract-state { padding: 2px 10px; border-radius: 999px; background: var(--whale-green-strong); color: var(--on-primary); font-size: 10px; font-weight: 700; }
+.pa-contract strong { font-size: 14px; }
+.pa-contract-ctrl { display: flex; gap: 6px; font-size: 9.5px; color: var(--on-surface-variant); }
+.pa-contract-ctrl span + span::before { content: "|"; margin-right: 6px; color: var(--line); }
+
+/* 비용 유형 세로 롤링 */
+.pa-types { position: absolute; left: 0; right: 0; bottom: 0; height: 64px; overflow: hidden; border-radius: var(--radius-md); background: #FFFFFFCC; }
+.pa-types-track { transition: transform .5s ease; }
+.pa-types-track li { display: flex; align-items: center; gap: 10px; height: 64px; padding: 0 14px; }
+.pa-type-ico { display: flex; align-items: center; justify-content: center; flex-shrink: 0; width: 36px; height: 36px; border-radius: 10px; background: var(--whale-green-tint); font-size: 18px; }
+.pa-type-txt strong { display: block; font-size: 13px; }
+.pa-type-txt small { display: block; font-size: 11px; color: var(--on-surface-variant); }
+
+/* ---------- 2. 포인트 칩 ---------- */
+.pa-points { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 20px; }
+.pa-points li {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 8px 14px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  font-size: 13px; font-weight: 600;
+  transition: border-color .15s, background .15s;
+}
+.pa-points li:hover { border-color: var(--whale-green); background: var(--whale-green-tint); }
+
+/* ---------- 3. 대화 ---------- */
+.pa-chat { display: flex; flex-direction: column; gap: 10px; margin-top: 24px; }
+.bubble { max-width: 82%; padding: 12px 16px; font-size: 13.5px; line-height: 1.6; }
+.bubble.q { align-self: flex-start; border-radius: 4px 18px 18px 18px; background: var(--surface-tile); }
+.bubble.a { align-self: flex-end; border-radius: 18px 4px 18px 18px; background: var(--whale-green-tint); color: var(--whale-green-darkest); }
+.bubble.q::before { content: "사장님"; display: block; margin-bottom: 2px; font-size: 11px; font-weight: 700; color: var(--muted); }
+.bubble.a::before { content: "웨일페이"; display: block; margin-bottom: 2px; font-size: 11px; font-weight: 700; color: var(--whale-green-strong); }
+
+/* ---------- 5. 이용 단계 ---------- */
+.pa-steps-wrap { display: grid; grid-template-columns: 170px 1fr; gap: 20px; margin-top: 24px; align-items: start; }
+.pa-steps-visual { position: sticky; top: 24px; padding: 20px 0; border-radius: var(--radius-lg); background: var(--surface-tile); }
+.pa-mini-phone {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px;
+  width: 120px; height: 210px; margin: 0 auto;
+  border: 6px solid var(--surface-dark);
+  border-radius: 22px;
+  background: var(--surface);
+}
+.pa-mini-step {
+  display: flex; align-items: center; justify-content: center;
+  width: 48px; height: 48px; border-radius: 50%;
+  background: var(--whale-green-strong); color: var(--on-primary);
+  font-size: 22px; font-weight: 800;
+}
+.pa-mini-label { padding: 0 8px; font-size: 12px; font-weight: 700; text-align: center; }
+
+.pa-steps { display: flex; flex-direction: column; gap: 6px; counter-reset: step; }
+.pa-steps li {
+  counter-increment: step;
+  position: relative;
+  padding: 10px 14px 10px 44px;
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  transition: background .3s;
+}
+.pa-steps li::before {
+  content: counter(step);
+  position: absolute; left: 12px; top: 11px;
+  display: flex; align-items: center; justify-content: center;
+  width: 22px; height: 22px; border-radius: 50%;
+  background: var(--line); color: var(--on-surface-variant);
+  font-size: 12px; font-weight: 700;
+  transition: background .3s, color .3s;
+}
+.pa-steps strong { display: block; font-size: 14px; }
+.pa-steps span { display: none; margin-top: 4px; font-size: 12.5px; color: var(--on-surface-variant); }
+.pa-steps li.is-active { background: var(--whale-green-tint); }
+.pa-steps li.is-active::before { background: var(--whale-green-strong); color: var(--on-primary); }
+.pa-steps li.is-active span { display: block; }
+
+/* ---------- 6. 가이드 카드 ---------- */
+.pa-guide { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 24px; }
+.pa-guide article {
+  padding: 20px 18px;
+  border-radius: var(--radius-md);
+  background: var(--surface-tile);
+  transition: transform .2s, box-shadow .2s;
+}
+.pa-guide article:hover { transform: translateY(-2px); box-shadow: var(--shadow-sm); }
+.pa-guide-ico { display: inline-flex; align-items: center; justify-content: center; width: 36px; height: 36px; border-radius: 10px; background: var(--surface); font-size: 18px; }
+.pa-guide h3 { margin-top: 12px; font-size: 15px; font-weight: 800; line-height: 1.4; }
+.pa-guide p { margin-top: 8px; font-size: 12.5px; color: var(--on-surface-variant); }
+
+/* ---------- 7. 신뢰 ---------- */
+.pa-flow { display: flex; align-items: center; justify-content: center; gap: 12px; margin-top: 24px; counter-reset: flow; }
+.pa-flow li { counter-increment: flow; position: relative; display: flex; flex-direction: column; align-items: center; gap: 8px; width: 120px; text-align: center; }
+.pa-flow li + li::before { content: "›"; position: absolute; left: -12px; top: 16px; color: var(--muted-light); font-size: 20px; }
+.pa-flow-ico { display: flex; align-items: center; justify-content: center; width: 56px; height: 56px; border-radius: 16px; background: var(--whale-green-tint); font-size: 24px; }
+.pa-flow strong { font-size: 12.5px; }
+.pa-flow strong::before { content: counter(flow); display: inline-flex; align-items: center; justify-content: center; width: 18px; height: 18px; margin-right: 6px; border-radius: 50%; background: var(--whale-green-strong); color: var(--on-primary); font-size: 11px; }
+.pa-trust-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 24px; }
+.pa-trust-cards article { padding: 18px; border-radius: var(--radius-md); background: var(--surface-tile); }
+.pa-trust-cards h3 { font-size: 14px; font-weight: 800; }
+.pa-trust-cards p { margin-top: 6px; font-size: 12.5px; color: var(--on-surface-variant); }
+
+@media (prefers-reduced-motion: reduce) {
+  .pa-rotator > span, .pa-photo-track, .pa-contract, .pa-push, .pa-types-track, .pa-steps li, .pa-steps li::before, .pa-guide article { transition: none; }
+}
