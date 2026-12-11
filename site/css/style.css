@@ -226,17 +226,88 @@ img { display: block; max-width: 100%; }
 .notice-mini li a { display: block; overflow: hidden; padding: 2px 0; font-size: 13.5px; color: var(--on-surface-variant); text-overflow: ellipsis; white-space: nowrap; }
 
 /* ---------- 홈: 비용 유형 타일 ---------- */
-.tile-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
-.tile {
-  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px;
-  aspect-ratio: 1 / 1;
-  border-radius: var(--radius-md);
-  background: var(--surface-tile);
-  font-size: 14px; font-weight: 600;
-  transition: background .15s;
+/* 비용 유형: 친근한 금융 앱 메뉴 (테두리 없이 파스텔 동그라미 아이콘) */
+.pay-types-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
+.pay-types-eyebrow { font-size: 12px; font-weight: 600; color: var(--muted); }
+.pay-types-head h2 { margin-top: 2px; font-size: 19px; font-weight: 800; letter-spacing: -0.5px; }
+.pay-types-note {
+  flex-shrink: 0;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: var(--whale-green-tint);
+  color: var(--whale-green-deep);
+  font-size: 12px;
 }
-.tile:hover { background: var(--surface-search); }
-.tile .tile-ico { font-size: 30px; line-height: 1; }
+.pay-types-note b { font-weight: 800; }
+
+.tile-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px 2px; }
+.tile {
+  --tone-bg: var(--surface-tile);
+  --tone-ink: var(--whale-green-deep);
+  --tone-fill: var(--whale-green-tint-strong);
+  display: flex; flex-direction: column; align-items: center; gap: 4px;
+  padding: 12px 2px 10px;
+  border-radius: 20px;
+  transition: background .2s;
+}
+.tile.t-green  { --tone-bg: var(--whale-green-tint); }
+.tile.t-blue   { --tone-bg: var(--surface-primary-tint); --tone-ink: var(--primary-strong); --tone-fill: rgba(56, 105, 255, .18); }
+.tile.t-yellow { --tone-bg: var(--warning-tint); --tone-ink: var(--on-surface-variant); --tone-fill: rgba(255, 174, 23, .35); }
+.tile:hover, .tile:focus-visible { background: var(--surface-tile); }
+.tile .tile-ico {
+  display: grid; place-items: center;
+  width: 52px; height: 52px;
+  margin-bottom: 4px;
+  border-radius: 50%;
+  background: var(--tone-bg);
+  font-size: 26px; line-height: 1;
+  transition: transform .3s cubic-bezier(.3, 1.8, .5, 1);
+}
+.tile .tile-ico .wi { color: var(--tone-ink); --wi-fill: var(--tone-fill); --wi-bg: var(--tone-bg); }
+.tile:hover .tile-ico, .tile:focus-visible .tile-ico { transform: translateY(-3px) scale(1.06) rotate(-6deg); }
+.tile strong { font-size: 13.5px; font-weight: 700; letter-spacing: -0.3px; white-space: nowrap; }
+.tile-tag { font-size: 11px; color: var(--muted); }
+/* 대표 카드(임대료) + 중간 카드(인건비·관리비) */
+.tile-bento { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 10px; }
+.tile-feature {
+  position: relative;
+  grid-column: 1 / -1;
+  display: flex; align-items: center; gap: 14px;
+  padding: 18px 18px 18px 16px;
+  border-radius: 22px;
+  background: linear-gradient(135deg, var(--whale-green-tint-strong), var(--surface-primary-tint));
+  transition: transform .2s, box-shadow .2s;
+}
+.tile-feature:hover, .tile-feature:focus-visible { transform: translateY(-2px); box-shadow: 0 10px 22px rgba(0, 107, 95, .14); }
+.tile-feature .tile-ico {
+  display: grid; place-items: center; flex-shrink: 0;
+  width: 64px; height: 64px;
+  border-radius: 50%;
+  background: var(--surface);
+  font-size: 32px;
+  box-shadow: 0 4px 12px rgba(0, 107, 95, .12);
+  transition: transform .3s cubic-bezier(.3, 1.8, .5, 1);
+}
+.tile-feature:hover .tile-ico { transform: rotate(-8deg) scale(1.05); }
+.tile-feature-txt { display: flex; flex-direction: column; }
+.tile-feature-txt small { font-size: 12px; font-weight: 700; color: var(--whale-green-deep); }
+.tile-feature-txt strong { font-size: 21px; font-weight: 800; letter-spacing: -0.5px; }
+.tile-feature-txt span { font-size: 13px; color: var(--on-surface-variant); }
+.tile-go { position: absolute; right: 16px; bottom: 14px; font-size: 12.5px; font-weight: 700; color: var(--whale-green-strong); }
+.tile-mid {
+  display: flex; align-items: center; gap: 10px;
+  padding: 12px;
+  border-radius: 18px;
+  background: var(--surface-tile);
+  transition: background .2s;
+}
+.tile-mid:hover, .tile-mid:focus-visible { background: var(--whale-green-tint); }
+.tile-mid .tile-ico { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: var(--surface); font-size: 20px; }
+.tile-mid strong { flex: 1; font-size: 14.5px; font-weight: 700; }
+.tile-mid .tile-tag { font-size: 11px; color: var(--muted); }
+.pay-types-more { display: block; margin-top: 10px; font-size: 13px; font-weight: 700; color: var(--whale-green-strong); text-align: center; }
+.pay-types-more:hover { text-decoration: underline; }
+@media (prefers-reduced-motion: reduce) { .tile .tile-ico { transition: none; } }
 
 /* ---------- 홈: 영상 Q&A ---------- */
 .video-section .video-card .ph { aspect-ratio: 16 / 9; }
