@@ -1,0 +1,214 @@
+/* =========================================================
+   홈 메인 · 결제 시연 히어로 (js/demo.js 가 장면을 돌린다)
+   어두운 그린 → 웨일 그린 → 민트 배경 위 헤드라인,
+   가운데 유리 카드 안에서 비용 선택 → 금액 입력 → 결제 완료가 반복된다.
+   ========================================================= */
+.demo-hero {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--radius-md);
+  padding: 30px 0 0;
+  background:
+    radial-gradient(70% 40% at 15% 62%, rgba(56, 105, 255, .35), transparent 70%),
+    linear-gradient(180deg, var(--whale-green-darkest) 0%, var(--whale-green-deep) 34%, var(--whale-green) 62%, var(--whale-green-tint-strong) 88%, var(--surface) 100%);
+  color: var(--on-primary);
+  text-align: center;
+}
+
+/* ---------- 헤드라인 ---------- */
+.demo-eyebrow { font-size: 12px; font-weight: 700; opacity: .75; }
+.demo-hero h2 { margin-top: 8px; font-size: 30px; font-weight: 900; line-height: 1.25; letter-spacing: -1px; }
+.demo-cta {
+  display: inline-flex; align-items: center; gap: 6px;
+  margin-top: 16px;
+  padding: 10px 18px;
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--on-surface);
+  font-size: 14px; font-weight: 800;
+  box-shadow: 0 6px 18px rgba(var(--brand-dark-rgb), .35);
+  transition: transform .15s;
+}
+.demo-cta:hover { transform: translateY(-1px); }
+.demo-cta .wi { font-size: 16px; }
+
+/* ---------- 무대: 양옆 흐린 카드 + 가운데 유리 카드 ---------- */
+.demo-stage { position: relative; height: 330px; margin-top: 24px; }
+.demo-side {
+  position: absolute; top: 46px;
+  width: 150px; height: 220px;
+  padding: 14px;
+  border-radius: 18px;
+  background: rgba(255, 255, 255, .55);
+  color: var(--on-surface);
+  text-align: left;
+  opacity: .55;
+  filter: blur(.6px);
+  -webkit-mask: linear-gradient(180deg, #000 55%, transparent);
+          mask: linear-gradient(180deg, #000 55%, transparent);
+}
+.demo-side.left { left: -92px; }
+.demo-side.right { right: -92px; }
+.demo-side small { display: block; font-size: 10px; color: var(--muted); }
+.demo-side b { display: block; margin-top: 2px; font-size: 13px; }
+.demo-side i { display: block; height: 8px; margin-top: 10px; border-radius: 4px; background: var(--line); }
+.demo-side i:nth-of-type(2) { width: 70%; }
+.demo-side i:nth-of-type(3) { width: 45%; }
+
+.demo-glass {
+  position: absolute; left: 50%; top: 0;
+  width: 330px; height: 330px;
+  padding: 26px 22px 0;
+  border: 1px solid rgba(255, 255, 255, .35);
+  border-bottom: 0;
+  border-radius: 28px 28px 0 0;
+  background: linear-gradient(180deg, rgba(255, 255, 255, .22), rgba(255, 255, 255, .06));
+  -webkit-backdrop-filter: blur(14px);
+          backdrop-filter: blur(14px);
+  transform: translateX(-50%);
+}
+.demo-screen {
+  position: relative;
+  height: 290px;
+  overflow: hidden;
+  border-radius: 18px;
+  background: var(--surface);
+  box-shadow: 0 20px 40px rgba(var(--brand-dark-rgb), .25);
+  color: var(--on-surface);
+  text-align: left;
+}
+
+/* 카메라: 확대해서 한 부분을 보여 주다가 줌 아웃 */
+.demo-camera {
+  position: absolute; inset: 0;
+  transform-origin: 0 0;
+  transition: transform .9s cubic-bezier(.65, 0, .35, 1);
+}
+.demo-scene {
+  position: absolute; inset: 0;
+  padding: 20px 18px;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity .45s ease, visibility 0s .45s;
+}
+.demo-scene.is-on { opacity: 1; visibility: visible; transition: opacity .45s ease .15s, visibility 0s; }
+.ds-title { font-size: 16px; font-weight: 800; letter-spacing: -0.4px; }
+.ds-sub { margin-top: 2px; font-size: 11.5px; color: var(--muted); }
+
+/* 1. 비용 선택 */
+.ds-chips { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 16px; }
+.ds-chip {
+  display: flex; align-items: center; gap: 8px;
+  padding: 11px 10px;
+  border-radius: 14px;
+  background: var(--surface-tile);
+  font-size: 13px; font-weight: 700;
+  transition: background .25s, box-shadow .25s, transform .2s;
+}
+.ds-chip .wi { font-size: 22px; }
+.ds-chip.is-picked { background: var(--whale-green-tint); box-shadow: inset 0 0 0 1.5px var(--whale-green); transform: scale(.97); }
+
+/* 2. 금액 입력 + 결제 방법 */
+.ds-label { font-size: 12px; font-weight: 700; color: var(--whale-green-strong); }
+.ds-input {
+  display: flex; align-items: baseline; gap: 2px;
+  margin-top: 8px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  box-shadow: inset 0 0 0 1.5px var(--whale-green);
+  font-size: 22px; font-weight: 900; letter-spacing: -0.5px;
+}
+.ds-input small { margin-left: 2px; font-size: 15px; font-weight: 700; }
+.ds-caret { width: 2px; height: 22px; align-self: center; background: var(--whale-green); animation: ds-blink 1s steps(1) infinite; }
+@keyframes ds-blink { 50% { opacity: 0; } }
+.ds-options { display: flex; flex-direction: column; gap: 6px; margin-top: 12px; }
+.ds-options li {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: var(--surface-tile);
+  font-size: 12.5px; font-weight: 700;
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity .3s, transform .3s, background .25s, box-shadow .25s;
+}
+.ds-options li span { font-size: 11px; font-weight: 600; color: var(--muted); }
+.ds-options.is-shown li { opacity: 1; transform: none; }
+.ds-options.is-shown li:nth-child(2) { transition-delay: .08s; }
+.ds-options.is-shown li:nth-child(3) { transition-delay: .16s; }
+.ds-options li.is-picked { background: var(--surface-primary-tint); box-shadow: inset 0 0 0 1.5px var(--primary); }
+.ds-options li.is-picked span { color: var(--primary-strong); }
+
+/* 3. 결제 완료 */
+.s-done { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; text-align: center; }
+.ds-check {
+  display: grid; place-items: center;
+  width: 58px; height: 58px;
+  margin-bottom: 6px;
+  border-radius: 50%;
+  background: var(--whale-green);
+  color: var(--on-primary);
+  font-size: 30px;
+  transform: scale(.4);
+  transition: transform .5s cubic-bezier(.3, 1.6, .5, 1);
+}
+.s-done.is-on .ds-check { transform: scale(1); }
+.ds-check .wi { --wi-fill: transparent; --wi-accent: var(--surface-primary-tint); color: var(--on-primary); }
+.s-done strong { font-size: 19px; font-weight: 900; }
+.s-done p { font-size: 12.5px; color: var(--on-surface-variant); }
+.s-done .ds-amount { font-size: 15px; font-weight: 800; color: var(--on-surface); }
+
+/* 터치 표시: 포인터 대신 동그라미가 이동해 톡 누른다 */
+.demo-tap {
+  position: absolute; left: 0; top: 0; z-index: 3;
+  width: 34px; height: 34px;
+  margin: -17px 0 0 -17px;
+  border-radius: 50%;
+  background: rgba(var(--brand-dark-rgb), .18);
+  box-shadow: 0 0 0 2px rgba(255, 255, 255, .9), 0 4px 10px rgba(0, 0, 0, .2);
+  opacity: 0;
+  transition: transform .7s cubic-bezier(.65, 0, .35, 1), opacity .3s;
+}
+.demo-tap.is-on { opacity: 1; }
+.demo-tap.is-press::after {
+  content: "";
+  position: absolute; inset: -2px;
+  border-radius: 50%;
+  border: 2px solid var(--whale-green);
+  animation: ds-ripple .5s ease-out forwards;
+}
+@keyframes ds-ripple { to { transform: scale(2); opacity: 0; } }
+
+/* 송금 완료 푸시: 유리 카드 위로 내려온다 */
+.demo-push {
+  position: absolute; left: 14px; right: 14px; top: 10px; z-index: 4;
+  display: flex; gap: 10px; align-items: center;
+  padding: 10px 12px;
+  border-radius: 16px;
+  background: #FFFFFFCC;
+  -webkit-backdrop-filter: blur(10px);
+          backdrop-filter: blur(10px);
+  box-shadow: 0 10px 24px rgba(var(--brand-dark-rgb), .25);
+  color: var(--on-surface);
+  text-align: left;
+  opacity: 0;
+  transform: translateY(-120%);
+  transition: transform .5s cubic-bezier(.2, .9, .3, 1.2), opacity .3s;
+}
+.demo-push.is-on { opacity: 1; transform: none; }
+.demo-push-ico {
+  display: grid; place-items: center; flex-shrink: 0;
+  width: 30px; height: 30px;
+  border-radius: 9px;
+  background: var(--whale-green);
+  color: var(--on-primary);
+  font-size: 15px; font-weight: 900;
+}
+.demo-push-txt { display: flex; flex-direction: column; min-width: 0; font-size: 12px; }
+.demo-push-txt small { font-size: 10.5px; color: var(--muted); }
+.demo-push-txt b { font-size: 12.5px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .demo-camera, .demo-scene, .ds-options li, .demo-push, .demo-tap, .ds-check { transition: none; }
+  .ds-caret { animation: none; }
+}

@@ -40,7 +40,7 @@
   /* 노트북 오른쪽에서 왼쪽 아래로 떨어지는 그림자 */
   content: "";
   position: absolute; inset: 0;
-  background: linear-gradient(180deg, rgba(0, 55, 49, .14), rgba(0, 55, 49, .06));
+  background: linear-gradient(180deg, rgba(var(--brand-dark-rgb), .14), rgba(var(--brand-dark-rgb), .06));
   clip-path: polygon(52% 0, 100% 0, 100% 100%, 8% 100%);
 }
 
@@ -57,7 +57,7 @@
   background: var(--surface-dark);
   box-shadow:
     inset 0 0 0 1.5px var(--on-surface-variant),
-    0 18px 40px rgba(0, 55, 49, .22);
+    0 18px 40px rgba(var(--brand-dark-rgb), .22);
 }
 .pa-laptop-cam {
   position: absolute; top: 5px; left: 50%;
@@ -81,7 +81,7 @@
   height: 12px;
   border-radius: 2px 2px 12px 12px;
   background: linear-gradient(180deg, var(--muted-light), var(--muted) 60%, var(--on-surface-variant));
-  box-shadow: 0 6px 12px rgba(0, 55, 49, .2);
+  box-shadow: 0 6px 12px rgba(var(--brand-dark-rgb), .2);
 }
 .pa-laptop-base::before {
   /* 화면을 여는 홈 */

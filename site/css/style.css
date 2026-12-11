@@ -28,6 +28,8 @@
   --whale-green-darkest: #003731;
   --whale-green-tint: #00A39219;
   --whale-green-tint-strong: #00A39233;
+  --brand-rgb: 0, 107, 95;        /* 그림자용 브랜드색 */
+  --brand-dark-rgb: 0, 55, 49;
 
   /* Text */
   --on-surface: #1A1A1A;
@@ -278,14 +280,14 @@ img { display: block; max-width: 100%; }
   background: linear-gradient(135deg, var(--whale-green-tint-strong), var(--surface-primary-tint));
   transition: transform .2s, box-shadow .2s;
 }
-.tile-feature:hover, .tile-feature:focus-visible { transform: translateY(-2px); box-shadow: 0 10px 22px rgba(0, 107, 95, .14); }
+.tile-feature:hover, .tile-feature:focus-visible { transform: translateY(-2px); box-shadow: 0 10px 22px rgba(var(--brand-rgb), .14); }
 .tile-feature .tile-ico {
   display: grid; place-items: center; flex-shrink: 0;
   width: 64px; height: 64px;
   border-radius: 50%;
   background: var(--surface);
   font-size: 32px;
-  box-shadow: 0 4px 12px rgba(0, 107, 95, .12);
+  box-shadow: 0 4px 12px rgba(var(--brand-rgb), .12);
   transition: transform .3s cubic-bezier(.3, 1.8, .5, 1);
 }
 .tile-feature:hover .tile-ico { transform: rotate(-8deg) scale(1.05); }

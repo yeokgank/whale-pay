@@ -1,0 +1,82 @@
+/* =========================================================
+   색 테마
+   - 기본(그린): style.css :root 값 그대로
+   - 웨일 나이트: 웨일 브라우저 소개 영상의 색 흐름
+     (검은 남색 → 일렉트릭 블루 → 하늘빛 흰색)을 웨일페이 토큰에 대입
+   html[data-theme] 은 js/theme.js 가 붙인다.
+   ========================================================= */
+html[data-theme="night"] {
+  /* 브랜드(기존 그린 자리) → 일렉트릭 블루 */
+  --whale-green: #2F5BFF;
+  --whale-green-light: #5B7DFF;
+  --whale-green-strong: #2445E0;
+  --whale-green-deep: #1A2FA8;
+  --whale-green-darkest: #03061F;
+  --whale-green-tint: #2F5BFF19;
+  --whale-green-tint-strong: #2F5BFF33;
+  --brand-rgb: 26, 47, 168;
+  --brand-dark-rgb: 3, 6, 31;
+
+  /* 보조(기존 블루 자리) → 스카이 */
+  --primary: #12A4FF;
+  --primary-hover: #0E92E6;
+  --primary-strong: #0079C8;
+  --primary-deep: #005A99;
+  --surface-primary-tint: #E4F4FF;
+  --surface-primary-soft: #12A4FF0F;
+
+  --surface-search: #E8ECF6;
+}
+
+/* 데모 히어로는 영상처럼 밤하늘 → 블루 → 흰빛으로 더 길게 흐른다 */
+html[data-theme="night"] .demo-hero {
+  background:
+    radial-gradient(60% 35% at 12% 64%, rgba(18, 164, 255, .35), transparent 70%),
+    linear-gradient(180deg, #01020C 0%, var(--whale-green-darkest) 22%, var(--whale-green-deep) 46%, var(--whale-green) 66%, #A9C4FF 88%, var(--surface) 100%);
+}
+
+/* ---------- 테마 전환 버튼 ---------- */
+.theme-switch {
+  position: fixed; left: 20px; bottom: 20px; z-index: 300;
+  display: flex; gap: 2px;
+  padding: 4px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, .92);
+  -webkit-backdrop-filter: blur(10px);
+          backdrop-filter: blur(10px);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, .14), inset 0 0 0 1px rgba(0, 0, 0, .06);
+  font-family: inherit;
+}
+.theme-switch-label {
+  align-self: center;
+  padding: 0 8px 0 10px;
+  font-size: 11px; font-weight: 700;
+  color: var(--muted);
+}
+.theme-switch button {
+  display: flex; align-items: center; gap: 6px;
+  padding: 7px 12px 7px 8px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--on-surface-variant);
+  font: inherit; font-size: 12.5px; font-weight: 700;
+  cursor: pointer;
+  transition: background .2s, color .2s;
+}
+.theme-switch button:hover { background: var(--surface-tile); }
+.theme-switch button:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+.theme-switch button[aria-pressed="true"] { background: var(--surface-dark); color: #FFFFFF; }
+.theme-switch .swatch {
+  width: 16px; height: 16px;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, .7);
+}
+.swatch.is-green { background: linear-gradient(135deg, #003731, #00A392 60%, #3869FF); }
+.swatch.is-night { background: linear-gradient(135deg, #03061F, #2F5BFF 60%, #A9C4FF); }
+
+/* 모바일: 하단 탭바 위로 */
+@media (max-width: 1279px) {
+  .theme-switch { bottom: calc(var(--tabbar-h) + 16px); left: 12px; }
+  .theme-switch-label { display: none; }
+}
