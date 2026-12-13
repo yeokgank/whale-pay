@@ -75,8 +75,23 @@ html[data-theme="night"] .demo-hero {
 .swatch.is-green { background: linear-gradient(135deg, #003731, #00A392 60%, #3869FF); }
 .swatch.is-night { background: linear-gradient(135deg, #03061F, #2F5BFF 60%, #A9C4FF); }
 
+/* ---------- 다른 시안 보기 (테마 전환 버튼 바로 위) ---------- */
+.design-link {
+  position: fixed; left: 20px; bottom: 72px; z-index: 300;
+  display: flex; align-items: center; gap: 6px;
+  padding: 11px 16px;
+  border-radius: 999px;
+  background: var(--primary-strong);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, .18);
+  color: #FFFFFF;
+  font-size: 13px; font-weight: 700; line-height: 18px;
+}
+.design-link:hover { background: var(--primary-deep); }
+.design-link:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+
 /* 모바일: 하단 탭바 위로 */
 @media (max-width: 1279px) {
   .theme-switch { bottom: calc(var(--tabbar-h) + 16px); left: 12px; }
   .theme-switch-label { display: none; }
+  .design-link { bottom: calc(var(--tabbar-h) + 66px); left: 12px; }
 }
