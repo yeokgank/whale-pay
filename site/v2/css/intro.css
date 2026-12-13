@@ -6,7 +6,7 @@
 .intro .card-title { font-size: 20px; line-height: 28px; }
 .intro .eyebrow { margin-top: 2px; }
 
-@media (max-width: 1159px) { .foot { padding-bottom: 80px; } } /* 테마 버튼·상담 버튼에 가리지 않게 */
+@media (max-width: 1159px) { .foot { padding-bottom: 128px; } } /* 테마 버튼·상담 버튼에 가리지 않게 */
 
 @media (min-width: 1160px) {
   .aside { display: block; flex: 0 0 560px; padding: 24px 0 96px; }
