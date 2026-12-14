@@ -1,0 +1,13 @@
+/* 떠 있는 버튼: 상담 · 테마 전환 · 다른 시안 보기 (PC, 모바일 공용) */
+.fab { position: fixed; right: 24px; bottom: 24px; z-index: 40; }
+
+/* 여백이 좁은 화면(노트북, 휴대폰): 떠 있는 버튼을 줄여 본문을 가리지 않게 한다 */
+@media (max-width: 1660px) {
+  .fab { right: 8px; }
+  .theme-switch { left: 8px; flex-direction: column; }
+  .theme-switch-label { display: none; }
+  .theme-switch button { gap: 0; padding: 8px; font-size: 0; }
+  .design-link { left: 8px; bottom: 124px; padding: 8px 10px; }
+  .design-link .is-long { display: none; }
+  .design-menu { left: 8px; bottom: 166px; }
+}

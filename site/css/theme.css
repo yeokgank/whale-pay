@@ -75,23 +75,50 @@ html[data-theme="night"] .demo-hero {
 .swatch.is-green { background: linear-gradient(135deg, #003731, #00A392 60%, #3869FF); }
 .swatch.is-night { background: linear-gradient(135deg, #03061F, #2F5BFF 60%, #A9C4FF); }
 
-/* ---------- 다른 시안 보기 (테마 전환 버튼 바로 위) ---------- */
+/* ---------- 시안 선택 (js/design-switch.js, 테마 전환 버튼 바로 위) ---------- */
 .design-link {
   position: fixed; left: 20px; bottom: 72px; z-index: 300;
   display: flex; align-items: center; gap: 6px;
   padding: 11px 16px;
+  border: 0;
   border-radius: 999px;
   background: var(--primary-strong);
   box-shadow: 0 6px 20px rgba(0, 0, 0, .18);
   color: #FFFFFF;
-  font-size: 13px; font-weight: 700; line-height: 18px;
+  font: inherit; font-size: 13px; font-weight: 700; line-height: 18px;
+  cursor: pointer;
 }
 .design-link:hover { background: var(--primary-deep); }
 .design-link:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+.design-menu {
+  inset: auto auto 120px 20px;
+  width: 216px;
+  margin: 0; padding: 6px;
+  border: 0;
+  border-radius: 16px;
+  background: #FFFFFF;
+  box-shadow: 0 10px 32px rgba(0, 0, 0, .2), inset 0 0 0 1px rgba(0, 0, 0, .06);
+  font-size: 13px; line-height: 20px;
+}
+.design-menu ul { margin: 0; padding: 0; list-style: none; }
+.design-menu a {
+  display: flex; align-items: center; gap: 10px;
+  min-height: 44px;
+  padding: 0 12px;
+  border-radius: 10px;
+  color: var(--on-surface-variant);
+  text-decoration: none;
+}
+.design-menu a b { font-size: 15px; color: var(--surface-dark); }
+.design-menu a:hover { background: var(--surface-tile); }
+.design-menu a:focus-visible { outline: 2px solid var(--primary); outline-offset: -2px; }
+.design-menu [aria-current] { background: var(--whale-green-tint); }
+.design-menu [aria-current]::after { content: "보는 중"; margin-left: auto; font-size: 12px; font-weight: 700; color: var(--whale-green-deep); }
 
 /* 모바일: 하단 탭바 위로 */
 @media (max-width: 1279px) {
   .theme-switch { bottom: calc(var(--tabbar-h) + 16px); left: 12px; }
   .theme-switch-label { display: none; }
   .design-link { bottom: calc(var(--tabbar-h) + 66px); left: 12px; }
+  .design-menu { bottom: calc(var(--tabbar-h) + 114px); left: 12px; }
 }

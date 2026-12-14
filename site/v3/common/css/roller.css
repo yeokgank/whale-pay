@@ -1,0 +1,14 @@
+/* ---------- 자동으로 넘어가는 배너 (../js/roller.js) ---------- */
+.roller { position: relative; overflow: hidden; }
+.roller-slide { position: absolute; inset: 0; opacity: 0; visibility: hidden; transition: opacity .5s, visibility 0s .5s; }
+.roller-slide.is-on { opacity: 1; visibility: visible; transition: opacity .5s, visibility 0s; }
+.roller-nav { position: absolute; z-index: 5; display: flex; align-items: center; }
+.roller-nav button { display: grid; place-items: center; width: 24px; height: 24px; }
+.roller-dot::before { content: ""; width: 10px; height: 10px; border-radius: 5px; background: var(--text-strong); opacity: .2; transition: width .25s var(--ease-tab), opacity .2s; }
+.roller-dot[aria-current]::before { width: 22px; opacity: 1; }
+.roller-dot[aria-current] { width: 34px; }
+.roller-pause { margin-left: 4px; }
+.roller-pause svg { width: 14px; height: 14px; fill: var(--text-neutral); }
+.roller-pause[aria-pressed="true"] .is-pause, .roller-pause[aria-pressed="false"] .is-play { display: none; }
+
+.roller { touch-action: pan-y; }

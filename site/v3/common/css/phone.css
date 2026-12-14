@@ -1,0 +1,38 @@
+/* 메인 배너 첫 장: 휴대폰 안으로 푸시 알림이 오는 장면 (js/phone.js)
+   휴대폰 구조는 기존 홈(css/promo.css 의 .pa-phone), 푸시 · 배지 · 로고는 v2 를 따른다 */
+.phone-stage { position: absolute; right: 92px; top: 30px; width: 280px; height: 432px; }
+
+/* 뒤쪽 카드 */
+.phone-card { position: absolute; right: -66px; top: 84px; width: 150px; height: 244px; border-radius: var(--r-medium); background: linear-gradient(150deg, var(--whale-green-light), var(--whale-green-deep)); box-shadow: 0 12px 28px rgba(25, 27, 31, .22); transform: rotate(9deg); }
+.phone-card .logo-mark { position: absolute; right: 14px; top: 14px; width: 26px; height: 26px; }
+.phone-card .logo-mark path { fill: #FFFFFF; }
+.phone-card .logo-mark .is-cash { opacity: .6; }
+.phone-card::after { content: ""; position: absolute; right: 16px; top: 60px; width: 26px; height: 32px; border-radius: 5px; background: linear-gradient(135deg, #FFC165, #DD9400); }
+
+/* 기기: 아래쪽은 배너 밖으로 잘린다 */
+.phone { position: absolute; inset: 0 0 auto; height: 580px; padding: 3px; border-radius: 52px; background: linear-gradient(135deg, #F0F2F5, #9FA5B0 30%, #E5E8ED 55%, #717886 85%, #E5E8ED); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .6), 0 24px 48px rgba(25, 27, 31, .24); }
+.phone::before, .phone::after { content: ""; position: absolute; width: 3px; background: #717886; }
+.phone::before { left: -2px; top: 104px; height: 26px; border-radius: 2px 0 0 2px; box-shadow: 0 46px 0 #717886, 0 94px 0 #717886; }
+.phone::after { right: -2px; top: 156px; height: 72px; border-radius: 0 2px 2px 0; }
+.phone-screen { position: relative; height: 100%; border: 8px solid #191B1F; border-radius: 49px; background: #191B1F; overflow: hidden; }
+.phone-photo { position: absolute; inset: 0; background: center / cover; opacity: 0; transform: scale(1.06); transition: opacity .7s, transform 3.4s ease-out; }
+.phone-photo.is-on { opacity: 1; transform: none; }
+.phone-status { position: absolute; inset: 0 0 auto; z-index: 2; display: flex; align-items: center; justify-content: space-between; height: 42px; padding: 0 20px 0 28px; background: linear-gradient(rgba(0, 0, 0, .4), transparent); color: #FFFFFF; font-size: 13px; line-height: 18px; font-weight: 700; }
+.phone-status svg { height: 10px; fill: currentColor; }
+.phone-status::before { content: ""; position: absolute; left: 50%; top: 9px; width: 72px; height: 22px; border-radius: 11px; background: #191B1F; transform: translateX(-50%); }
+
+/* 푸시: 위에서 튕기듯 내려왔다가 다시 올라간다 */
+.phone .push { position: absolute; left: 8px; right: 8px; top: 46px; z-index: 3; align-items: flex-start; min-height: 80px; padding: 10px; background: rgba(255, 255, 255, .9); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); opacity: 0; transform: translateY(-140%) scale(.94); transition: transform .3s ease-in, opacity .25s; word-break: keep-all; }
+.phone .push.is-on { opacity: 1; transform: none; transition: transform .6s cubic-bezier(.2, .9, .3, 1.25), opacity .2s; }
+.phone .push > div { flex: 1; min-width: 0; }
+.phone .push small { display: flex; justify-content: space-between; }
+.phone .push i { font-style: normal; }
+.phone .push span { display: block; line-height: 17px; }
+
+/* 아래 계약 카드 */
+.phone-contract { position: absolute; left: -14px; right: -14px; bottom: 20px; z-index: 4; padding: 16px 14px; border-radius: var(--r-large); background: var(--surface); box-shadow: 0 12px 32px rgba(25, 27, 31, .18); text-align: center; }
+.phone-contract strong { display: block; margin: 4px 0 10px; font-size: 17px; line-height: 24px; color: var(--text-strong); transition: opacity .2s; }
+.phone-contract.is-swapping strong { opacity: 0; }
+.phone-contract ul { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; font-size: 13px; line-height: 18px; font-weight: 600; }
+.phone-contract li { padding: 8px 2px; border-radius: var(--r-xsmall); background: var(--bg-layer3); color: var(--text-neutral); }
+.phone-contract li:first-child { background: var(--whale-green-strong); color: #FFFFFF; }
