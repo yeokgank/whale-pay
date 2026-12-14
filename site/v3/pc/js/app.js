@@ -1,4 +1,4 @@
-import { initCosts } from './costs.js?v=1';
+import { initCalculator } from './calculator.js?v=1';
 import { initPhone } from '../../common/js/phone.js?v=1';
 import { initRoller } from '../../common/js/roller.js?v=1';
 import { initSheet } from '../../common/js/sheet.js?v=1';
@@ -14,7 +14,7 @@ const initHeader = () => {
 };
 
 initHeader();
-initCosts();
+initCalculator();
 initSheet();
 $$('.roller').forEach(initRoller);
 initPhone($('.phone-stage')); // 멈춤 버튼을 roller 가 만든 뒤에 실행한다

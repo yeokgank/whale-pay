@@ -21,7 +21,7 @@ body { font-size: 14px; line-height: 20px; }
 .header nav svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
 
 /* ---------- 배너 ---------- */
-.banner-box { height: 258px; margin: 8px var(--pad) 0; border-radius: var(--r-medium); }
+.banner-box { height: 340px; margin: 8px var(--pad) 0; border-radius: var(--r-medium); }
 .slide { display: block; padding: 26px 20px; background: var(--whale-green-tint-strong); }
 .slide.is-blue { background: var(--blue-weak); }
 .slide.is-cream { background: var(--notice-bg); }
@@ -30,7 +30,7 @@ body { font-size: 14px; line-height: 20px; }
 .slide-copy h2 { font-size: 24px; line-height: 32px; font-weight: 800; letter-spacing: -.03em; color: var(--text-strong); }
 .slide.is-mint .slide-copy h2 { font-size: 21px; line-height: 29px; }
 .slide-copy p { margin-top: 6px; color: var(--text-neutral); }
-.slide-art { position: absolute; right: 14px; bottom: 14px; width: 150px; height: 130px; }
+.slide-art { position: absolute; right: 14px; bottom: 14px; width: 150px; height: 130px; transform: scale(1.25); transform-origin: 100% 100%; }
 .slide-art .emo { position: absolute; }
 .slide-art .emo:nth-child(1) { right: 14px; bottom: 4px; font-size: 112px; }
 .slide-art .emo:nth-child(2) { right: 0; top: -6px; font-size: 46px; }
@@ -40,17 +40,11 @@ body { font-size: 14px; line-height: 20px; }
 .banner-box .roller-nav .roller-dot[aria-current] { width: 30px; }
 .banner-box .roller-pause { margin-left: 0; }
 /* 휴대폰 장면: 전체를 줄이는 대신 푸시 글자를 키워 작은 화면에서도 읽히게 한다 */
-.phone-stage { right: 12px; top: 16px; height: 356px; transform: scale(.68); transform-origin: 100% 0; }
+.phone-stage { --phone-scale: .56; right: 18px; }
 .phone-card, .phone-contract ul { display: none; }
-.phone .push { gap: 8px; min-height: 104px; }
-.phone .push .logo-mark { width: 30px; height: 30px; }
-.phone .push small { font-size: 13px; line-height: 18px; }
-.phone .push b { font-size: 18px; line-height: 24px; }
-.phone .push span { font-size: 16px; line-height: 21px; }
-.phone-contract { left: 14px; right: 14px; bottom: 22px; padding: 14px 10px; }
-.phone-contract .pill { font-size: 15px; line-height: 20px; }
-.phone-contract strong { margin: 6px 0 0; font-size: 20px; line-height: 26px; }
-@media (max-width: 374px) { .phone-stage { right: 8px; transform: scale(.58); } }
+.phone-contract { left: 14px; right: 14px; padding: 14px 10px; }
+.phone-contract strong { margin: 6px 0 0; }
+@media (max-width: 374px) { .phone-stage { --phone-scale: .52; right: 12px; } }
 
 /* ---------- 구역 공통 ---------- */
 .block { margin: var(--section-gap) var(--pad) 0; }
