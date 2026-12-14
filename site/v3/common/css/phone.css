@@ -1,42 +1,65 @@
-/* 메인 배너 첫 장: 휴대폰 안으로 푸시 알림이 오는 장면 (js/phone.js)
-   휴대폰 구조는 기존 홈(css/promo.css 의 .pa-phone), 푸시 · 배지 · 로고는 v2 를 따른다 */
-/* 280 x 560 으로 그린 뒤 통째로 줄여, 휴대폰 전체가 배너 안 세로 가운데에 보이게 한다. 크기는 --phone-scale 로만 바꾼다 */
-.phone-stage { --phone-scale: .75; position: absolute; right: 116px; top: 50%; width: 280px; height: 560px; transform: translateY(-50%) scale(var(--phone-scale)); transform-origin: 100% 50%; }
+/* 메인 배너 첫 장: 바닥에 비스듬히 깔린 휴대폰들 (js/phone-screens.js 가 그리고 js/phone.js 가 움직인다)
+   --stage-x, --stage-y 는 가운데 휴대폰의 중심, --phone-scale 은 크기 */
+.phone-stage { --phone-scale: 1; position: absolute; left: var(--stage-x); top: var(--stage-y); width: 0; height: 0; transform: scale(var(--phone-scale)) matrix(.82, .54, -.74, .7, 0, 0); }
 
-/* 뒤쪽 카드 */
-.phone-card { position: absolute; right: -92px; top: 128px; width: 190px; height: 304px; border-radius: var(--r-medium); background: linear-gradient(150deg, var(--whale-green-light), var(--whale-green-deep)); box-shadow: 0 12px 28px rgba(25, 27, 31, .22); transform: rotate(9deg); }
-.phone-card .logo-mark { position: absolute; right: 14px; top: 14px; width: 26px; height: 26px; }
-.phone-card .logo-mark path { fill: #FFFFFF; }
-.phone-card .logo-mark .is-cash { opacity: .6; }
-.phone-card::after { content: ""; position: absolute; right: 16px; top: 60px; width: 26px; height: 32px; border-radius: 5px; background: linear-gradient(135deg, #FFC165, #DD9400); }
+/* 기기 200 x 410. 두께는 화면에서 똑바로 아래로 쌓이는 그림자로 만든다 (평면 좌표로는 .76 : .84) */
+.iso-phone { position: absolute; left: calc(var(--x) - 100px); top: calc(var(--y) - 205px); width: 200px; height: 410px; padding: 7px; border-radius: 32px; background: #101114; box-shadow: inset 0 0 0 1.5px #4A4D55, 1.5px 1.7px 0 #5B5E66, 3px 3.4px 0 #3A3C42, 4.6px 5px 0 #3A3C42, 6px 6.7px 0 #33353A, 7.6px 8.4px 0 #2B2D32, 9px 10px 0 #222428, 26px 30px 34px rgba(0, 0, 0, .34); }
+.iso-phone.is-main { transform: translate(-9px, -10px); }
+.iso-screen { position: relative; height: 100%; border-radius: 25px; background: #FFFFFF; overflow: hidden; }
+.iso-screen::before { content: ""; position: absolute; left: 50%; top: -1px; z-index: 5; width: 84px; height: 18px; border-radius: 0 0 11px 11px; background: #101114; transform: translateX(-50%); }
 
-/* 기기 */
-.phone { position: absolute; inset: 0; padding: 3px; border-radius: 52px; background: linear-gradient(135deg, #F0F2F5, #9FA5B0 30%, #E5E8ED 55%, #717886 85%, #E5E8ED); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .6), 0 24px 48px rgba(25, 27, 31, .24); }
-.phone::before, .phone::after { content: ""; position: absolute; width: 3px; background: #717886; }
-.phone::before { left: -2px; top: 104px; height: 26px; border-radius: 2px 0 0 2px; box-shadow: 0 46px 0 #717886, 0 94px 0 #717886; }
-.phone::after { right: -2px; top: 156px; height: 72px; border-radius: 0 2px 2px 0; }
-.phone-screen { position: relative; height: 100%; border: 8px solid #191B1F; border-radius: 49px; background: #191B1F; overflow: hidden; }
+/* 화면 속 사이트: v3 모바일을 360 x 766 으로 그려 186 x 396 으로 줄인다. 아래 치수는 mobile.css 와 같은 값이다.
+   비용 카드와 아이콘(.feature, .types)은 v2 home.css 를 그대로 쓴다 */
+.iso-site { position: absolute; left: 0; top: 0; width: 360px; height: 766px; padding: 38px 24px 0; transform: scale(.5167); transform-origin: 0 0; font-size: 14px; line-height: 20px; color: var(--text-neutral); }
+.iso-site.is-end { display: flex; flex-direction: column; justify-content: flex-end; padding-bottom: 24px; }
+.iso-site .types { margin: 0 -8px; }
+.iso-site b { color: var(--text-strong); }
+.iso-site .feature b { color: var(--whale-green-strong); }
+.iso-title { font-size: 20px; line-height: 28px; font-weight: 800; letter-spacing: -.02em; color: var(--text-strong); }
+.iso-head { display: flex; align-items: center; gap: 6px; height: 54px; margin-right: -4px; font-size: 16px; font-weight: 500; color: var(--text-strong); }
+.iso-head b { margin-right: auto; font-size: 20px; line-height: 28px; font-weight: 800; letter-spacing: -.5px; }
+.iso-head .emo { margin-right: 8px; font-size: 26px; }
+.iso-head svg:last-child { width: 24px; height: 24px; margin-left: 10px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
+.iso-site .logo-mark { flex-shrink: 0; width: 28px; height: 28px; }
+.iso-site .logo-mark .is-card { fill: var(--whale-green); }
+.iso-site .logo-mark .is-cash { fill: var(--primary); }
+.iso-more { display: flex; align-items: center; justify-content: center; height: 44px; font-weight: 600; }
+
+/* 가운데: 배너 사진과 푸시 */
+.iso-hero { position: relative; height: 220px; margin: 8px 0 26px; border-radius: var(--r-medium); overflow: hidden; }
 .phone-photo { position: absolute; inset: 0; background: center / cover; opacity: 0; transform: scale(1.06); transition: opacity .7s, transform 3.4s ease-out; }
 .phone-photo.is-on { opacity: 1; transform: none; }
-.phone-status { position: absolute; inset: 0 0 auto; z-index: 2; display: flex; align-items: center; justify-content: space-between; height: 42px; padding: 0 20px 0 28px; background: linear-gradient(rgba(0, 0, 0, .4), transparent); color: #FFFFFF; font-size: 15px; line-height: 18px; font-weight: 700; }
-.phone-status svg { height: 10px; fill: currentColor; }
-.phone-status::before { content: ""; position: absolute; left: 50%; top: 9px; width: 72px; height: 22px; border-radius: 11px; background: #191B1F; transform: translateX(-50%); }
-
-/* 푸시: 위에서 튕기듯 내려왔다가 다시 올라간다 */
-.phone .push { position: absolute; left: 8px; right: 8px; top: 46px; z-index: 3; align-items: flex-start; gap: 8px; min-height: 104px; padding: 10px; background: rgba(255, 255, 255, .9); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); opacity: 0; transform: translateY(-140%) scale(.94); transition: transform .3s ease-in, opacity .25s; word-break: keep-all; }
-.phone .push.is-on { opacity: 1; transform: none; transition: transform .6s cubic-bezier(.2, .9, .3, 1.25), opacity .2s; }
-.phone .push > div { flex: 1; min-width: 0; }
-.phone .push .logo-mark { width: 30px; height: 30px; }
-.phone .push small { display: flex; justify-content: space-between; font-size: 14px; line-height: 18px; }
-.phone .push b { font-size: 18px; line-height: 24px; }
-.phone .push i { font-style: normal; }
-.phone .push span { display: block; font-size: 16px; line-height: 21px; }
-
-/* 아래 계약 카드 */
-.phone-contract { position: absolute; left: -14px; right: -14px; bottom: 34px; z-index: 4; padding: 16px 14px; border-radius: var(--r-large); background: var(--surface); box-shadow: 0 12px 32px rgba(25, 27, 31, .18); text-align: center; }
-.phone-contract .pill { font-size: 15px; line-height: 20px; }
-.phone-contract strong { display: block; margin: 4px 0 10px; font-size: 20px; line-height: 26px; color: var(--text-strong); transition: opacity .2s; }
+.phone-contract { position: absolute; inset: auto 0 0; padding: 56px 20px 18px; background: linear-gradient(transparent, rgba(0, 0, 0, .72)); color: #FFFFFF; }
+.phone-contract strong { display: block; font-size: 24px; line-height: 32px; font-weight: 800; transition: opacity .2s; }
 .phone-contract.is-swapping strong { opacity: 0; }
-.phone-contract ul { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; font-size: 15px; line-height: 20px; font-weight: 600; }
-.phone-contract li { padding: 8px 2px; border-radius: var(--r-xsmall); background: var(--bg-layer3); color: var(--text-neutral); }
-.phone-contract li:first-child { background: var(--whale-green-strong); color: #FFFFFF; }
+.iso-push { position: absolute; left: 12px; right: 12px; top: 44px; z-index: 4; display: flex; gap: 12px; min-height: 108px; padding: 16px; border-radius: 24px; background: #FFFFFF; box-shadow: 0 10px 36px rgba(25, 27, 31, .32); word-break: keep-all; opacity: 0; transform: translateY(-140%) scale(.94); transition: transform .3s ease-in, opacity .25s; }
+.iso-push.is-on { opacity: 1; transform: none; transition: transform .6s cubic-bezier(.2, .9, .3, 1.25), opacity .2s; }
+.iso-push .logo-mark { width: 36px; height: 36px; }
+.iso-push b { display: block; font-size: 22px; line-height: 28px; }
+.iso-push span { display: block; font-size: 19px; line-height: 24px; }
+
+/* 둘레: 계산기, 송금 배너 */
+.iso-calc { margin-top: 12px; padding: 20px; border-radius: var(--r-medium); box-shadow: inset 0 0 0 1px var(--line-strong); }
+.iso-line { display: flex; align-items: center; justify-content: space-between; padding: 3px 0; }
+.iso-line.is-total { margin-top: 16px; padding-top: 14px; border-top: 1px dashed var(--line-strong); }
+.iso-line strong { font-size: 28px; line-height: 36px; font-weight: 800; letter-spacing: -.02em; color: var(--whale-green-strong); }
+.iso-line strong small { font-size: 18px; }
+.iso-select { display: flex; align-items: center; justify-content: space-between; width: 118px; height: 44px; margin-bottom: 9px; padding: 0 12px 0 14px; border-radius: var(--r-small); background: var(--bg-layer3); font-size: 16px; font-weight: 700; color: var(--text-strong); }
+.iso-select .chev { transform: rotate(90deg); }
+.iso-field { margin: 10px 0 8px; padding: 10px 18px; border-radius: var(--r-medium); box-shadow: inset 0 0 0 1px var(--line-strong); font-size: 26px; line-height: 40px; font-weight: 800; color: var(--text-strong); text-align: right; }
+.iso-field small { margin-left: 8px; font-size: 18px; }
+.iso-adds { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+.iso-adds span { height: 44px; border-radius: var(--r-small); background: var(--bg-layer3); line-height: 44px; text-align: center; font-weight: 600; }
+.iso-btn { height: 54px; margin-top: 14px; border-radius: var(--r-medium); background: var(--whale-green-strong); color: #FFFFFF; font-size: 16px; line-height: 54px; font-weight: 700; text-align: center; }
+.iso-calc .iso-more { margin-bottom: -10px; }
+.iso-cream { position: relative; height: 340px; margin: 8px 0 30px; padding: 26px 20px; border-radius: var(--r-medium); background: var(--notice-bg); }
+.iso-cream .iso-title { font-size: 24px; line-height: 32px; }
+.iso-cream .emo { position: absolute; right: 24px; bottom: 20px; font-size: 140px; }
+
+/* 배너 바탕: 흰 화면이 도드라지게 진한 브랜드 색. 글자와 넘김 점은 흰색으로 뒤집는다 */
+.slide.is-mint { background: var(--whale-green-strong); }
+.slide.is-mint .slide-copy :is(h2, p) { color: #FFFFFF; }
+.slide.is-mint .btn-primary { background: #FFFFFF; color: var(--whale-green-deep); }
+.roller:has(.is-mint.is-on) .roller-dot::before { background: #FFFFFF; }
+.roller:has(.is-mint.is-on) .roller-dot:not([aria-current])::before { opacity: .45; }
+.roller:has(.is-mint.is-on) .roller-pause svg { fill: #FFFFFF; }

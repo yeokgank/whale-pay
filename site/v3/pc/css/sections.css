@@ -4,7 +4,7 @@
 .hero-banner { height: 462px; border-radius: var(--r-medium); background: var(--whale-green-tint-strong); }
 .hero-banner .roller-nav { left: 46px; bottom: 52px; }
 .slide { padding: 56px 52px; }
-.slide.is-mint { background: linear-gradient(120deg, #FFFFFF99, transparent 60%), var(--whale-green-tint-strong); }
+.phone-stage { --stage-x: calc(100% - 244px); --stage-y: 50%; }
 .slide.is-blue { background: var(--blue-weak); }
 .slide.is-cream { background: var(--notice-bg); }
 .slide.is-gray { background: var(--bg-layer3); }

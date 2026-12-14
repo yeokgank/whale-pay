@@ -1,6 +1,7 @@
-import { initPhone } from '../../common/js/phone.js?v=1';
-import { initRoller } from '../../common/js/roller.js?v=1';
-import { closeOnBackdrop, initSheet } from '../../common/js/sheet.js?v=1';
+import { initCalculator } from '../../common/js/calculator.js?v=20261214-2';
+import { initPhone } from '../../common/js/phone.js?v=20261214-2';
+import { initRoller } from '../../common/js/roller.js?v=20261214-2';
+import { closeOnBackdrop, initSheet } from '../../common/js/sheet.js?v=20261214-2';
 
 const POPUP_KEY = 'whalepay-v3-popup-hidden';
 const POPUP_DELAY_MS = 600;
@@ -31,6 +32,7 @@ const initPopup = () => {
 };
 
 initSheet();
+initCalculator();
 document.querySelectorAll('.roller').forEach(initRoller);
 initPhone(document.querySelector('.phone-stage')); // 멈춤 버튼을 roller 가 만든 뒤에 실행한다
 initPopup();

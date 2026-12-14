@@ -1,4 +1,6 @@
-/* 메인 배너 첫 장: 사진이 바뀔 때마다 휴대폰으로 푸시가 온다 */
+/* 메인 배너 첫 장: 가운데 휴대폰의 사진이 바뀔 때마다 푸시가 온다 */
+import { drawPhones } from './phone-screens.js?v=20261214-2';
+
 const SCENE_MS = 3000;
 const PUSH_OUT_MS = 300;
 const PUSH_IN_MS = 450;
@@ -16,9 +18,10 @@ const SCENES = [
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
 export const initPhone = (stage) => {
+  drawPhones(stage);
   const $ = (sel) => stage.querySelector(sel);
   const photos = [...stage.querySelectorAll('.phone-photo')];
-  const push = $('.push');
+  const push = $('.iso-push');
   const contract = $('.phone-contract');
   const slide = stage.closest('.roller-slide');
   const pause = stage.closest('.roller').querySelector('.roller-pause');

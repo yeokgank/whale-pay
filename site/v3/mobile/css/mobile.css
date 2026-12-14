@@ -1,13 +1,14 @@
 /* =========================================================
    웨일페이 v3 모바일
    - 치수: 삼성카드 모바일 메인을 390 폭에서 실측한 값 (2026-12-14)
-     헤더 54 · 좌우 여백 24 · 구역 간격 52 · 배너 높이 258 · 목록 한 줄 92
+     헤더 54 · 좌우 여백 24 · 구역 간격 52 · 배너 높이 340(휴대폰 전체가 보이게 늘림, 원본 258) · 목록 한 줄 92
    - 색 · 버튼 · 이모지: v2, 움직이는 부품: ../../common
    ========================================================= */
 :root { --pad: 24px; --section-gap: 52px; --tabbar-h: 4px; }
 body { font-size: 14px; line-height: 20px; }
 .page { max-width: var(--app-width); margin: 0 auto; background: var(--surface); }
 .roller, .finder, .event { overflow: hidden; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
 /* ---------- 헤더 ---------- */
 .header { position: sticky; top: 0; z-index: 30; display: flex; align-items: center; justify-content: space-between; height: 54px; padding: 0 14px 0 var(--pad); background: var(--surface); }
@@ -39,12 +40,10 @@ body { font-size: 14px; line-height: 20px; }
 .banner-box .roller-nav button { width: 20px; }
 .banner-box .roller-nav .roller-dot[aria-current] { width: 30px; }
 .banner-box .roller-pause { margin-left: 0; }
-/* 휴대폰 장면: 전체를 줄이는 대신 푸시 글자를 키워 작은 화면에서도 읽히게 한다 */
-.phone-stage { --phone-scale: .56; right: 18px; }
-.phone-card, .phone-contract ul { display: none; }
-.phone-contract { left: 14px; right: 14px; padding: 14px 10px; }
-.phone-contract strong { margin: 6px 0 0; }
-@media (max-width: 374px) { .phone-stage { --phone-scale: .52; right: 12px; } }
+/* 휴대폰 장면: 글자 · 넘김 점과 겹치는 두 대는 뺀다 */
+.phone-stage { --phone-scale: .64; --stage-x: calc(100% - 144px); --stage-y: 184px; }
+@media (max-width: 374px) { .phone-stage { --phone-scale: .6; --stage-x: calc(100% - 132px); --stage-y: 190px; } }
+.iso-phone.is-calc-end, .iso-phone.is-transfer { display: none; }
 
 /* ---------- 구역 공통 ---------- */
 .block { margin: var(--section-gap) var(--pad) 0; }
@@ -56,6 +55,37 @@ body { font-size: 14px; line-height: 20px; }
 /* ---------- 비용 유형 11가지: 모양은 v2 home.css 의 .feature, .types ---------- */
 .block .eyebrow { font-size: 14px; line-height: 20px; }
 .types { margin: 0 -8px; }
+
+/* ---------- 결제 금액 계산기 (입력 부품은 ../../common/css/calculator.css) ---------- */
+.calc { scroll-margin-top: 70px; }
+.calc h2:focus { outline: 0; }
+.calc-card { margin-top: 12px; padding: 20px; border-radius: var(--r-medium); box-shadow: inset 0 0 0 1px var(--line-strong); }
+.calc-type { position: relative; display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; font-size: 15px; font-weight: 700; color: var(--text-strong); }
+.calc-type select { height: 44px; padding: 0 34px 0 14px; border: 0; border-radius: var(--r-small); background: var(--bg-layer3); font: inherit; font-size: 16px; color: var(--text-strong); -webkit-appearance: none; appearance: none; }
+.calc-type .chev { position: absolute; right: 12px; pointer-events: none; transform: rotate(90deg); }
+.calc-type select:focus-visible, .calc-more summary:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+.calc-card .calc-amount { height: 60px; padding: 0 8px 0 12px; }
+.calc-card .calc-amount input { font-size: 26px; }
+.calc-adds { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-top: 8px; }
+.calc-adds .btn { width: auto; height: 44px; padding: 0; font-size: 14px; }
+.calc-more { margin-top: 8px; }
+.calc-more summary { display: flex; align-items: center; min-height: 48px; font-size: 15px; font-weight: 600; color: var(--text-neutral); list-style: none; cursor: pointer; }
+.calc-more summary::-webkit-details-marker { display: none; }
+.calc-more summary b { margin-left: auto; color: var(--text-strong); }
+.calc-more summary .chev { margin-left: 6px; transform: rotate(90deg); transition: transform .2s; }
+.calc-more[open] summary .chev { transform: rotate(-90deg); }
+.calc-months { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; }
+.calc-months .pick-chip span { justify-content: center; height: 44px; padding: 0; font-size: 13px; }
+.calc-cards { display: flex; align-items: center; justify-content: space-between; margin: 12px 0 8px; }
+.calc-cards .calc-label { margin: 0; }
+.calc-result { padding-top: 16px; border-top: 1px dashed var(--line-strong); }
+.calc-total { display: flex; align-items: baseline; justify-content: space-between; color: var(--text-neutral); }
+.calc-total b { font-size: 28px; line-height: 36px; font-weight: 800; letter-spacing: -.02em; color: var(--whale-green-strong); white-space: nowrap; }
+.calc-total small { font-size: 18px; }
+.calc-result dl div { display: flex; justify-content: space-between; padding: 3px 0; }
+.calc-result dd { font-weight: 700; color: var(--text-strong); }
+.calc-note { margin: 8px 0 14px; font-size: 12px; line-height: 18px; color: var(--text-neutral); }
+.calc-card .calc-docs { width: 100%; height: 44px; margin-bottom: -10px; }
 
 /* ---------- 비스듬히 놓인 카드 그림 ---------- */
 .finder { display: block; position: relative; height: 258px; margin-top: 12px; border-radius: var(--r-medium); background: var(--whale-green); }
