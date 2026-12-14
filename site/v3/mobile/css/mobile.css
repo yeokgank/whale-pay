@@ -20,17 +20,8 @@ body { font-size: 14px; line-height: 20px; }
 .header nav .emo { font-size: 26px; }
 .header nav svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
 
-/* ---------- 첫 문구 ---------- */
-.intro { position: relative; height: 182px; padding: 16px var(--pad) 0; }
-.intro h2 { font-size: 26px; line-height: 32px; font-weight: 800; letter-spacing: -.03em; color: var(--text-strong); }
-.intro .btn { display: inline-flex; width: auto; height: 36px; margin-top: 8px; padding: 0 14px; border-radius: var(--r-xsmall); font-size: 14px; }
-.intro-art .emo { position: absolute; }
-.intro-art .emo:first-child { right: 26px; top: 30px; font-size: 112px; animation: bob 3.2s ease-in-out infinite; }
-.intro-art .emo:last-child { right: 118px; top: 122px; font-size: 34px; animation: bob 3.2s -1.2s ease-in-out infinite; }
-@keyframes bob { 50% { transform: translateY(-7px); } }
-
 /* ---------- 배너 ---------- */
-.banner-box { height: 258px; margin: 0 var(--pad); border-radius: var(--r-medium); }
+.banner-box { height: 258px; margin: 8px var(--pad) 0; border-radius: var(--r-medium); }
 .slide { display: block; padding: 26px 20px; background: var(--whale-green-tint-strong); }
 .slide.is-blue { background: var(--blue-weak); }
 .slide.is-cream { background: var(--notice-bg); }
