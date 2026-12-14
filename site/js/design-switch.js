@@ -7,23 +7,34 @@
   const DESIGNS = [
     { id: 'v1', path: 'index.html', desc: '기존 홈' },
     { id: 'v2', path: 'v2/', desc: '앱 화면형' },
-    { id: 'v3', path: 'v3/', desc: 'PC · 모바일 분리' }, // 화면 폭에 맞는 쪽으로 v3/index.html 이 보낸다
+    {
+      id: 'v3',
+      views: [
+        // view=pc: 휴대폰에서도 직접 고른 PC 화면은 모바일로 돌려보내지 않는다 (v3/pc/index.html)
+        { folder: 'pc', path: 'v3/pc/?view=pc', desc: 'PC' },
+        { folder: 'mobile', path: 'v3/mobile/', desc: '모바일' },
+      ],
+    },
   ];
   const MENU_ID = 'design-menu';
 
   const root = new URL('../', document.currentScript.src);
-  const folder = location.pathname.slice(root.pathname.length).split('/')[0];
+  const [folder, subFolder] = location.pathname.slice(root.pathname.length).split('/');
   const current = DESIGNS.find(({ id }) => id === folder) ?? DESIGNS[0];
+  const currentView = current.views?.find((view) => view.folder === subFolder);
 
-  const itemHtml = ({ id, path, desc }) => `<li><a href="${new URL(path, root).href}"${id === current.id ? ' aria-current="page"' : ''}><b>${id}</b>${desc}</a></li>`;
+  const linkHtml = (path, isCurrent, label) => `<a href="${new URL(path, root).href}"${isCurrent ? ' aria-current="page"' : ''}>${label}</a>`;
+  const itemHtml = ({ id, path, desc, views }) => (views
+    ? `<li class="design-views" role="group" aria-label="${id}"><b>${id}</b>${views.map((view) => linkHtml(view.path, view === currentView, view.desc)).join('')}</li>`
+    : `<li>${linkHtml(path, id === current.id, `<b>${id}</b>${desc}`)}</li>`);
 
   const build = () => {
     const button = document.createElement('button');
     button.type = 'button';
     button.className = 'design-link';
     button.setAttribute('popovertarget', MENU_ID);
-    button.setAttribute('aria-label', `시안 보기, 현재 ${current.id}`);
-    button.innerHTML = `<span class="is-long">시안 보기</span><b>${current.id}</b>`;
+    button.setAttribute('aria-label', `시안 보기, 현재 ${[current.id, currentView?.desc].filter(Boolean).join(' ')}`);
+    button.innerHTML = `<span class="is-long">시안 보기</span><b>${current.id}${currentView ? `<span class="is-long"> ${currentView.desc}</span>` : ''}</b>`;
 
     const menu = document.createElement('nav');
     menu.id = MENU_ID;

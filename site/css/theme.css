@@ -109,11 +109,18 @@ html[data-theme="night"] .demo-hero {
   color: var(--on-surface-variant);
   text-decoration: none;
 }
-.design-menu a b { font-size: 15px; color: var(--surface-dark); }
+.design-menu b { font-size: 15px; color: var(--surface-dark); }
 .design-menu a:hover { background: var(--surface-tile); }
 .design-menu a:focus-visible { outline: 2px solid var(--primary); outline-offset: -2px; }
 .design-menu [aria-current] { background: var(--whale-green-tint); }
 .design-menu [aria-current]::after { content: "보는 중"; margin-left: auto; font-size: 12px; font-weight: 700; color: var(--whale-green-deep); }
+/* v3 처럼 화면이 둘로 나뉜 시안: 한 줄에 버튼 두 개 */
+.design-views { display: flex; align-items: center; gap: 6px; padding: 4px 4px 4px 12px; }
+.design-views b { margin-right: 4px; }
+.design-menu .design-views a { flex: 1; justify-content: center; min-height: 40px; padding: 0 6px; background: var(--surface-tile); font-weight: 700; }
+.design-menu .design-views a:hover { background: var(--whale-green-tint-strong); }
+.design-menu .design-views [aria-current] { background: var(--whale-green-strong); color: #FFFFFF; }
+.design-menu .design-views [aria-current]::after { content: none; }
 
 /* 모바일: 하단 탭바 위로 */
 @media (max-width: 1279px) {

@@ -4,8 +4,8 @@
   <meta charset="UTF-8">
   <!-- PC 전용 화면. 모바일은 따로 만든다 -->
   <meta name="viewport" content="width=1280">
-  <!-- 휴대폰으로 PC 주소를 열면 모바일 화면으로 보낸다. PC 에서 모바일 시안을 여는 것은 막지 않는다 -->
-  <script>if (matchMedia('(pointer: coarse)').matches && Math.min(screen.width, screen.height) < 768) location.replace('../mobile/');</script>
+  <!-- 휴대폰으로 PC 주소를 열면 모바일 화면으로 보낸다(시안 메뉴에서 PC 를 직접 고르면 ?view=pc 가 붙어 그대로 둔다). PC 에서 모바일 시안을 여는 것은 막지 않는다 -->
+  <script>if (!location.search.includes('view=pc') && matchMedia('(pointer: coarse)').matches && Math.min(screen.width, screen.height) < 768) location.replace('../mobile/');</script>
   <title>웨일페이 | 사업 고정비를 카드 한 장으로</title>
   <meta name="description" content="임대료·관리비·인건비 같은 사업 고정비를 카드로 결제하고, 받는 분께는 현금으로 송금하세요.">
   <link rel="icon" href="../../v2/images/favicon.svg" type="image/svg+xml">
@@ -13,7 +13,7 @@
   <link rel="stylesheet" href="../../v2/css/tokens.css?v=5">
   <link rel="stylesheet" href="../../v2/css/components.css?v=4">
   <link rel="stylesheet" href="../../v2/css/home.css?v=4">
-  <link rel="stylesheet" href="../../css/theme.css?v=4">
+  <link rel="stylesheet" href="../../css/theme.css?v=5">
   <link rel="stylesheet" href="css/layout.css?v=1">
   <link rel="stylesheet" href="css/sections.css?v=6">
   <link rel="stylesheet" href="css/costs.css?v=3">
@@ -22,7 +22,7 @@
   <link rel="stylesheet" href="../common/css/phone.css?v=1">
   <link rel="stylesheet" href="../common/css/float.css?v=2">
   <script src="../../js/theme.js?v=1"></script>
-  <script src="../../js/design-switch.js?v=1"></script>
+  <script src="../../js/design-switch.js?v=2"></script>
   <script type="module" src="js/app.js?v=7"></script>
 </head>
 <body>
