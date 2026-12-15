@@ -1,0 +1,88 @@
+/* 구역별 모양. 구역 높이는 layout.css 머리말의 실측값을 따른다 */
+
+/* ---------- 1단 왼쪽: 메인 배너 808 x 462 ---------- */
+.hero-banner { height: 462px; border-radius: var(--r-medium); background: var(--whale-green-tint-strong); }
+.hero-banner .roller-nav { left: 46px; bottom: 52px; }
+.slide { padding: 56px 52px; }
+.phone-stage { --stage-x: calc(100% - 244px); --stage-y: 50%; }
+.slide.is-blue { background: var(--blue-weak); }
+.slide.is-cream { background: var(--notice-bg); }
+.slide.is-gray { background: var(--bg-layer3); }
+.slide-copy { position: relative; z-index: 2; width: 400px; }
+.slide-copy h2 { font-size: 36px; line-height: 48px; font-weight: 800; letter-spacing: -.02em; color: var(--text-strong); }
+.slide-copy p { margin-top: 12px; font-size: 16px; line-height: 24px; color: var(--text-neutral); }
+.slide-copy .btn { display: inline-flex; width: auto; height: 48px; margin-top: 24px; border-radius: var(--r-small); }
+.slide-art { position: absolute; right: 56px; top: 50%; width: 300px; height: 300px; transform: translateY(-50%); }
+.slide-art .emo { position: absolute; }
+.slide-art .emo:nth-child(1) { left: 40px; top: 40px; font-size: 220px; }
+.slide-art .emo:nth-child(2) { right: 0; top: 0; font-size: 92px; }
+.slide-art .emo:nth-child(3) { left: 0; bottom: 8px; font-size: 80px; }
+.roller-slide.is-on .slide-art .emo { animation: art-in .6s var(--ease-out) backwards; }
+.roller-slide.is-on .slide-art .emo:nth-child(2) { animation-delay: .12s; }
+.roller-slide.is-on .slide-art .emo:nth-child(3) { animation-delay: .22s; }
+@keyframes art-in { from { transform: translateY(24px) scale(.9); opacity: 0; } }
+
+/* ---------- 1단 오른쪽: 비용 11가지 392 x 462 (모양은 v2 home.css 의 .feature, .types) ---------- */
+.pick { display: flex; flex-direction: column; height: 462px; padding: 24px 24px 10px; }
+.pick .card-title { margin-top: 2px; font-size: 20px; line-height: 28px; font-weight: 800; }
+.pick .feature { margin: 14px 0 10px; padding: 14px 16px; font-size: 14px; line-height: 20px; transition: background .2s; }
+.pick .feature:hover { background: var(--whale-green-tint-strong); }
+.pick .types { flex: 1; grid-template-columns: repeat(5, 1fr); align-content: space-evenly; gap: 0; margin: 0 -12px; }
+.pick .types button { padding: 8px 0; }
+.pick .types .emo { margin-bottom: 6px; }
+.pick .types strong { letter-spacing: -.03em; white-space: nowrap; }
+.pick .btn-text { height: 40px; }
+
+/* ---------- 바로가기 아이콘 줄 (고객센터) ---------- */
+.quick { display: grid; grid-auto-columns: 1fr; grid-auto-flow: column; }
+.quick a { display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 14px 0 10px; border-radius: var(--r-small); font-size: 14px; line-height: 20px; font-weight: 600; color: var(--text-normal); }
+.quick a:hover { background: var(--bg-layer2); }
+.quick .emo { font-size: 34px; }
+
+/* ---------- 3단: 색 배너 600 x 274 ---------- */
+.promo { position: relative; display: block; height: 274px; padding: 32px 24px; border-radius: var(--r-medium); background: var(--blue-weak); overflow: hidden; }
+.promo small { display: flex; align-items: center; gap: 4px; font-size: 16px; line-height: 24px; font-weight: 700; color: var(--text-strong); }
+.promo .chev { stroke: currentColor; }
+.promo h2 { margin-top: 10px; font-size: 24px; line-height: 32px; font-weight: 800; color: var(--text-strong); }
+.promo p { margin-top: 6px; color: var(--text-neutral); }
+
+/* ---------- 4단 왼쪽: 이용 순서 206 + 혜택 377 + 더보기 41 ---------- */
+.how { height: 207px; padding: 24px; border-radius: var(--r-medium); background: var(--bg-page); }
+.how h2 { font-size: 20px; line-height: 28px; font-weight: 800; color: var(--text-strong); }
+.how ol { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 18px; }
+.how li { position: relative; }
+.how li:not(:last-child)::after { content: ""; position: absolute; right: 18px; top: 19px; width: 7px; height: 7px; border: solid var(--text-disable); border-width: 2px 2px 0 0; transform: rotate(45deg); }
+.how .emo { font-size: 44px; }
+.how strong { display: block; margin-top: 8px; line-height: 22px; color: var(--text-strong); }
+.how span { font-size: 13px; line-height: 20px; color: var(--text-neutral); }
+.benefits { display: grid; grid-template-columns: repeat(3, 1fr); gap: 21px; }
+.benefit { display: flex; flex-direction: column; height: 377px; border-radius: var(--r-medium); background: var(--bg-page); text-align: center; overflow: hidden; }
+.benefit strong { margin-top: 26px; padding: 0 16px; line-height: 22px; color: var(--text-strong); }
+.benefit > span:last-child { margin-top: 6px; padding: 0 16px; font-size: 14px; line-height: 20px; color: var(--text-neutral); }
+.more { height: 41px; border-radius: var(--r-small); background: var(--bg-layer3); font-size: 14px; color: var(--text-strong); }
+
+/* ---------- 4단 오른쪽: 안내 카드 392 x 208 ---------- */
+.info { position: relative; display: block; height: 208px; padding: 28px 24px; border-radius: var(--r-medium); background: var(--bg-page); }
+.info .pill { border-radius: var(--r-full); padding: 2px 9px; background: var(--text-strong); color: #FFFFFF; }
+.info h2 { margin-top: 8px; font-size: 22px; line-height: 28px; font-weight: 800; color: var(--text-strong); }
+.info p { margin-top: 6px; font-size: 15px; line-height: 20px; color: var(--text-neutral); }
+
+/* ---------- 5단: 공지 · 고객센터 · 안내 392 x 162 ---------- */
+.foot-box { position: relative; height: 162px; padding: 26px 24px; }
+.foot-box > h2, .foot-box > h2 a { display: flex; align-items: center; gap: 4px; font-size: 16px; line-height: 24px; font-weight: 700; color: var(--text-strong); }
+.foot-box .chev { stroke: currentColor; }
+.foot-news { margin-top: 12px; }
+.foot-news a { display: block; font-size: 15px; line-height: 26px; color: var(--text-neutral); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.foot-news a:hover { color: var(--text-strong); text-decoration: underline; text-underline-offset: 3px; }
+.foot-box .quick { margin: 4px -8px 0; }
+.foot-box .quick a { padding: 10px 0 8px; }
+.notice-slide { padding: 26px 24px; }
+.notice-slide strong { display: block; font-size: 20px; line-height: 26px; font-weight: 800; color: var(--text-strong); }
+.notice-slide p { margin-top: 4px; font-size: 14px; line-height: 20px; color: var(--text-neutral); }
+.notice-slide .emo { position: absolute; right: 28px; top: 42px; font-size: 76px; }
+.foot-box .roller-nav { left: 18px; bottom: 18px; }
+
+/* ---------- 서류 안내창 (v2 바텀시트를 가운데 창으로) ---------- */
+.sheet { max-width: 440px; margin: auto; padding: 28px 28px 16px; border-radius: var(--r-large); }
+.sheet[open] { animation-name: modal-in; }
+@keyframes modal-in { from { transform: translateY(16px); opacity: 0; } }

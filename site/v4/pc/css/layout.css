@@ -1,0 +1,54 @@
+/* =========================================================
+   웨일페이 v4 PC 배치 (v3 PC 와 같다)
+   - 치수: 삼성카드 개인 메인을 1920 폭에서 실측한 값 (2026-12-14)
+     콘텐츠 1224 · 헤더 162 · 1단 808 + 392 (높이 462) · 간격 24
+   - 색 · 반경 · 버튼 · 이모지: ../../../v2 의 tokens.css, components.css 를 그대로 쓴다
+   ========================================================= */
+:root {
+  --page-w: 1224px;
+  --main-w: 808px;
+  --side-w: 392px;
+  --gap: 24px;
+  --header-h: 162px;
+  --tabbar-h: 4px; /* 하단 탭바가 없으므로 공용 테마 버튼을 바닥 가까이 둔다 */
+}
+body { min-width: calc(var(--page-w) + 48px); background: var(--surface); font-size: 16px; line-height: 24px; }
+.wrap { width: var(--page-w); margin: 0 auto; }
+.skip { position: absolute; left: 16px; top: -60px; z-index: 400; padding: 10px 16px; border-radius: var(--r-xsmall); background: var(--text-strong); color: #FFFFFF; }
+.skip:focus { top: 12px; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* ---------- 헤더 ---------- */
+.header { position: sticky; top: 0; z-index: 50; height: var(--header-h); border-bottom: 1px solid transparent; background: var(--surface); transition: border-color .2s; }
+.header.is-stuck { border-color: var(--line-strong); }
+.util { display: flex; justify-content: space-between; padding-top: 28px; font-size: 14px; line-height: 24px; color: var(--text-neutral); }
+.util ul { display: flex; }
+.util li + li::before { content: ""; display: inline-block; width: 1px; height: 12px; margin: 0 10px; vertical-align: -1px; background: var(--line-strong); }
+.util a:hover { color: var(--text-strong); text-decoration: underline; text-underline-offset: 3px; }
+.gnb { position: relative; display: flex; align-items: center; justify-content: space-between; height: 44px; margin-top: 25px; }
+.logo, .logo img { display: block; }
+.gnb-menu { position: absolute; left: 50%; top: 0; display: flex; gap: 64px; transform: translateX(-50%); white-space: nowrap; }
+.gnb-menu a { display: block; padding: 10px 0; font-size: 20px; line-height: 24px; font-weight: 600; color: var(--text-strong); }
+.gnb-menu a:hover { color: var(--whale-green-strong); }
+.gnb-icons { display: flex; margin-right: -10px; }
+.gnb-icons a { display: grid; place-items: center; width: 44px; height: 44px; border-radius: var(--r-small); }
+.gnb-icons a:hover { background: var(--bg-layer3); }
+.gnb-icons svg { width: 24px; height: 24px; fill: none; stroke: var(--text-strong); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+/* ---------- 본문 격자 ---------- */
+.main { display: grid; grid-template-columns: var(--main-w) var(--side-w); gap: var(--gap); padding: 50px 0 60px; }
+.main > .is-full { grid-column: 1 / -1; }
+.box { border: 1px solid var(--line-strong); border-radius: var(--r-medium); background: var(--surface); }
+.row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: var(--gap); }
+.row-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--gap); }
+.stack { display: grid; gap: var(--gap); align-content: start; }
+
+/* ---------- 푸터 ---------- */
+.footer { background: var(--bg-page); }
+.footer .wrap { display: grid; grid-template-columns: 1fr auto; gap: 24px 48px; min-height: 295px; padding: 40px 44px 48px; align-content: start; font-size: 14px; color: var(--text-neutral); }
+.footer-call { grid-column: 1 / -1; padding-bottom: 20px; border-bottom: 1px solid var(--line-strong); }
+.footer-call b { margin: 0 12px 0 4px; color: var(--text-strong); }
+.footer nav { display: flex; flex-wrap: wrap; gap: 6px 20px; font-weight: 500; }
+.footer nav a:hover { text-decoration: underline; text-underline-offset: 3px; }
+.footer address { margin-top: 18px; font-style: normal; font-size: 13px; line-height: 22px; color: var(--text-alternative); }
+.footer .logo { align-self: end; }

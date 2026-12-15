@@ -1,0 +1,25 @@
+/* 결제 금액 계산기: 1단과 같은 808 + 392 (../../common/js/calculator.js, 입력 부품은 ../../common/css/calculator.css) */
+.calc { display: grid; grid-template-columns: var(--main-w) var(--side-w); gap: var(--gap); margin-top: 17px; scroll-margin-top: calc(var(--header-h) + 16px); }
+.calc-form { display: grid; gap: 26px; padding: 30px 32px 32px; }
+.calc-head h2 { font-size: 24px; line-height: 32px; font-weight: 800; letter-spacing: -.02em; color: var(--text-strong); }
+.calc-head p { margin-top: 2px; font-size: 15px; color: var(--text-neutral); }
+
+.calc-split { display: flex; justify-content: space-between; gap: 24px; }
+
+/* 영수증: 다른 카드와 같은 흰 바탕. 점선 양끝의 홈으로만 영수증 느낌을 낸다 */
+.receipt { display: flex; flex-direction: column; overflow: hidden; padding: 30px 28px 20px; }
+.receipt-top { display: flex; align-items: center; justify-content: space-between; font-size: 15px; color: var(--text-neutral); }
+.receipt-top b { font-weight: 800; color: var(--text-strong); }
+.receipt-label { margin-top: 16px; font-size: 15px; color: var(--text-neutral); }
+.receipt-total { font-size: 36px; line-height: 48px; font-weight: 800; letter-spacing: -.02em; color: var(--whale-green-strong); white-space: nowrap; }
+.receipt-total small { margin-left: 2px; font-size: 20px; }
+.receipt dl { position: relative; margin-top: 20px; padding-top: 20px; border-top: 1px dashed var(--line-strong); }
+.receipt dl::before, .receipt dl::after { content: ""; position: absolute; top: -9px; width: 18px; height: 18px; border-radius: 50%; background: var(--surface); box-shadow: inset 0 0 0 1px var(--line-strong); }
+.receipt dl::before { left: -38px; }
+.receipt dl::after { right: -38px; }
+.receipt dl div { display: flex; justify-content: space-between; padding: 5px 0; font-size: 15px; }
+.receipt dt { color: var(--text-neutral); }
+.receipt dd { font-weight: 700; color: var(--text-strong); }
+.receipt .is-brand { color: var(--whale-green-deep); }
+.receipt-note { margin-top: auto; padding: 14px 0; font-size: 13px; line-height: 19px; color: var(--text-neutral); }
+

@@ -25,7 +25,8 @@
   };
 
   const saved = read();
-  apply(isKnown(saved) ? saved : 'green');
+  // 시안마다 기본 색이 다르면 <html data-default-theme> 으로 정한다. 직접 고른 색이 먼저다
+  apply(isKnown(saved) ? saved : root.dataset.defaultTheme ?? 'green');
 
   const current = () => root.getAttribute('data-theme') || 'green';
 

@@ -1,0 +1,47 @@
+/* 계산기 아래 사진 · 동영상 (v4). 칸 크기는 sections.css 의 v3 값을 그대로 쓴다 */
+.video-card img, .promo-photo, .benefit-photo img, .info-photo { object-fit: cover; transition: transform .6s var(--ease-out); }
+:is(.video-card, .promo, .benefit, .info):hover :is(img:not(.emo)) { transform: scale(1.04); }
+
+/* ---------- 3단 왼쪽: 동영상 600 x 274 ---------- */
+.video-card { position: relative; display: block; width: 100%; height: 274px; border-radius: var(--r-medium); background: var(--text-strong); color: #FFFFFF; overflow: hidden; }
+.video-card img { width: 100%; height: 100%; }
+.video-card::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(0, 0, 0, .62), transparent 62%); }
+.video-play { position: absolute; left: 24px; top: 24px; z-index: 1; display: grid; place-items: center; width: 64px; height: 64px; border-radius: 50%; background: #FFFFFF; box-shadow: 0 8px 24px rgba(0, 0, 0, .3); transition: transform .3s var(--ease-out); }
+.video-card:hover .video-play { transform: scale(1.08); }
+.video-play svg { width: 34px; height: 34px; fill: var(--whale-green-strong); }
+.video-copy { position: absolute; inset: auto 24px 24px; z-index: 1; }
+.video-copy small { display: block; font-size: 15px; line-height: 22px; font-weight: 600; }
+.video-copy strong { display: block; margin-top: 2px; font-size: 24px; line-height: 32px; font-weight: 800; }
+
+/* ---------- 3단 오른쪽: 글 + 사진 ---------- */
+.promo-photo { position: absolute; right: 0; top: 0; width: 300px; height: 100%; }
+.promo :is(small, h2, p) { position: relative; }
+
+/* ---------- 4단 왼쪽: 가이드 사진 ---------- */
+.benefit-photo { display: block; height: 245px; overflow: hidden; }
+.benefit-photo img { display: block; width: 100%; height: 100%; }
+.benefit strong { margin-top: 20px; }
+
+/* ---------- 4단 오른쪽: 상담 · 보안 · 후기 ---------- */
+.info { overflow: hidden; }
+.info-photo { position: absolute; right: 0; top: 0; width: 176px; height: 100%; }
+.voice .pill { position: relative; z-index: 1; }
+.voice-slide { right: 176px; padding: 62px 0 0 24px; }
+.voice-slide p span { color: #FFAE17; letter-spacing: 1px; }
+.voice .roller-nav { left: 18px; bottom: 18px; }
+
+/* ---------- 동영상 창 ---------- */
+.player { width: min(1040px, calc(100vw - 96px), calc((100dvh - 64px) * 16 / 9)); margin: auto; border: 0; border-radius: var(--r-large); background: #000000; overflow: hidden; }
+.player::backdrop { background: rgba(13, 14, 15, .72); }
+.player video { display: block; width: 100%; aspect-ratio: 16 / 9; }
+.player-error { position: absolute; inset: 0; display: grid; place-items: center; background: #000000; color: #FFFFFF; }
+.player-close { position: absolute; right: 16px; top: 16px; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: rgba(0, 0, 0, .5); }
+.player-close svg { width: 20px; height: 20px; fill: none; stroke: #FFFFFF; stroke-width: 2; stroke-linecap: round; }
+
+/* ---------- 메인 배너 휴대폰 속 새 CI ---------- */
+.iso-logo { height: 30px; margin-right: auto; }
+.iso-symbol { flex-shrink: 0; width: 44px; height: 44px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .video-card img, .video-play, .promo-photo, .benefit-photo img, .info-photo { transition: none; }
+}
