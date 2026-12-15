@@ -1,7 +1,7 @@
 /* 결제 금액 계산기 (PC · 모바일 공용): 입력이 바뀔 때마다 결과를 다시 그린다
    비용 선택은 PC 가 버튼(.calc-types), 모바일이 선택창(select)이다. 둘 다 name="type" 이라 값은 똑같이 읽힌다 */
 import { DOCS } from '../../../v2/js/data.js?v=3';
-import { EXAMPLE_FEE_RATE, MAX_AMOUNT, MAX_CARDS, getQuote, parseAmount } from './quote.js?v=20261214-2';
+import { EXAMPLE_FEE_RATE, MAX_AMOUNT, MAX_CARDS, getQuote, parseAmount } from './quote.js?v=20261215-1';
 
 const COUNT_MS = 400;
 const ANNOUNCE_MS = 700;

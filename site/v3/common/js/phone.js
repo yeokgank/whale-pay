@@ -1,5 +1,5 @@
 /* 메인 배너 첫 장: 가운데 휴대폰의 사진이 바뀔 때마다 푸시가 온다 */
-import { drawPhones } from './phone-screens.js?v=20261214-2';
+import { drawPhones } from './phone-screens.js?v=20261215-1';
 
 const SCENE_MS = 3000;
 const PUSH_OUT_MS = 300;

@@ -1,7 +1,7 @@
-import { initCalculator } from '../../common/js/calculator.js?v=20261214-2';
-import { initPhone } from '../../common/js/phone.js?v=20261214-2';
-import { initRoller } from '../../common/js/roller.js?v=20261214-2';
-import { initSheet } from '../../common/js/sheet.js?v=20261214-2';
+import { initCalculator } from '../../common/js/calculator.js?v=20261215-1';
+import { initPhone } from '../../common/js/phone.js?v=20261215-1';
+import { initRoller } from '../../common/js/roller.js?v=20261215-1';
+import { initSheet } from '../../common/js/sheet.js?v=20261215-1';
 
 const $ = (sel, root = document) => root.querySelector(sel);
 const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];

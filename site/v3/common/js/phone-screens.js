@@ -14,7 +14,15 @@ const types = (list) => `<ul class="types">${list.map(([icon, name, when]) => `<
 const COSTS_HEAD = '<p class="eyebrow">카드로 낼 수 있는 비용 11가지</p><p class="iso-title">어떤 비용을 카드로 낼까요?</p><p class="eyebrow">받는 분은 <b>현금</b>으로 받아요</p>';
 const FEATURE = `<div class="feature">${emo('home')}<span><small>가장 많이 결제해요</small><strong>임대료</strong><em>매달 내는 월세를 카드로</em></span><b>결제하기${CHEV}</b></div>`;
 
-const photos = [1, 2, 3, 4, 5].map((n) => `<div class="phone-photo${n === 1 ? ' is-on' : ''}" style="background-image: url(../../images/hero/visual0${n}.jpg)"></div>`).join('');
+// 순서는 phone.js 의 SCENES 와 같다. 경로는 v3/pc, v3/mobile 페이지 기준
+const PHOTOS = [
+  '../../images/hero/visual01.jpg',
+  '../../images/hero/visual02.jpg',
+  '../common/images/staff.jpg', // v3 전용. Pexels 4473492 (Ketut Subiyanto), 무료 라이선스
+  '../../images/hero/visual04.jpg',
+  '../../images/hero/visual05.jpg',
+];
+const photos = PHOTOS.map((src, i) => `<div class="phone-photo${i === 0 ? ' is-on' : ''}" style="background-image: url(${src})"></div>`).join('');
 const main = `${HEAD}
   <div class="iso-hero">${photos}<div class="phone-contract"><small>결제 가능</small><strong data-phone="contract"></strong></div></div>
   ${COSTS_HEAD}${FEATURE}${types(TYPES.slice(0, 8))}
