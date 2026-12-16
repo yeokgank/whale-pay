@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="ko" data-default-theme="night">
+<head>
+  <meta charset="UTF-8">
+  <!-- v5 PC 화면: v4 에서 1단(메인 배너, 비용 박스)만 바꾼 시안. 나머지 구역의 css, js, 영상은 ../../v4/pc 를 함께 쓴다 -->
+  <meta name="viewport" content="width=1280">
+  <!-- 휴대폰으로 PC 주소를 열면 모바일 화면으로 보낸다(시안 메뉴에서 PC 를 직접 고르면 ?view=pc 가 붙어 그대로 둔다). PC 에서 모바일 시안을 여는 것은 막지 않는다 -->
+  <script>if (!location.search.includes('view=pc') && matchMedia('(pointer: coarse)').matches && Math.min(screen.width, screen.height) < 768) location.replace('../mobile/');</script>
+  <title>웨일페이 | 사업 고정비를 카드 한 장으로</title>
+  <meta name="description" content="임대료·관리비·인건비 같은 사업 고정비를 카드로 결제하고, 받는 분께는 현금으로 송금하세요.">
+  <link rel="icon" href="images/symbol.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-dynamic-subset.min.css">
+  <link rel="stylesheet" href="../../v2/css/tokens.css?v=5">
+  <link rel="stylesheet" href="../../v2/css/components.css?v=4">
+  <link rel="stylesheet" href="../../v2/css/home.css?v=4">
+  <link rel="stylesheet" href="../../css/theme.css?v=5">
+  <link rel="stylesheet" href="../../v4/pc/css/layout.css?v=20261216-1">
+  <link rel="stylesheet" href="../../v4/pc/css/sections.css?v=20261216-1">
+  <link rel="stylesheet" href="../../v3/common/css/calculator.css?v=20261215-1">
+  <link rel="stylesheet" href="../../v4/pc/css/media.css?v=20261216-1">
+  <link rel="stylesheet" href="../../v4/pc/css/calculator.css?v=20261216-1">
+  <link rel="stylesheet" href="../../v3/common/css/roller.css?v=20261215-1">
+  <link rel="stylesheet" href="../../v3/common/css/phone.css?v=20261215-1">
+  <link rel="stylesheet" href="../../v3/common/css/float.css?v=20261215-1">
+  <link rel="stylesheet" href="../../css/promo.css?v=8">
+  <link rel="stylesheet" href="css/big-phone.css?v=1">
+  <link rel="stylesheet" href="css/hero.css?v=20261216-5">
+  <script src="../../js/theme.js?v=2"></script>
+  <script src="../../js/design-switch.js?v=5"></script>
+  <script type="module" src="js/app.js?v=20261216-4"></script>
+</head>
+<body>
+<a class="skip" href="#main">본문 바로가기</a>
+
+<header class="header">
+  <div class="wrap">
+    <nav class="util" aria-label="보조 메뉴">
+      <ul><li><a href="../../company.html">회사소개</a></li><li><a href="../../brand.html">브랜드소개</a></li><li><a href="../../partnership.html">제휴문의</a></li><li><a href="../../terms.html">이용약관</a></li><li><a href="../../personal.html">개인정보처리방침</a></li></ul>
+      <ul><li><a href="../../login.html">로그인</a></li><li><a href="../../login.html">회원가입</a></li></ul>
+    </nav>
+    <div class="gnb">
+      <h1><a class="logo" href="./"><img src="images/logo.svg?v=2" width="335" height="64" alt="웨일즈페이"></a></h1>
+      <nav aria-label="주 메뉴"><ul class="gnb-menu"><li><a href="../../login.html">결제하기</a></li><li><a href="../../info.html">이용안내</a></li><li><a href="../../required-documents.html">구비서류</a></li><li><a href="../../faq.html">자주 묻는 질문</a></li><li><a href="../../notice.html">공지사항</a></li></ul></nav>
+      <div class="gnb-icons">
+        <a href="../../login.html" aria-label="마이페이지"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg></a>
+        <a href="../../menu.html" aria-label="전체 메뉴"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap main" id="main">
+  <!-- 1단: 첫 화면을 꽉 채우는 메인 배너 + 비용 11가지 + 결제하기 (css/hero.css) -->
+  <section class="roller hero-banner" aria-label="주요 안내">
+        <article class="roller-slide slide is-mint is-on" data-ms="15000">
+          <div class="slide-copy"><h2>사업 고정비,<br>카드 한 장으로</h2><p>카드로 결제하면 받는 분께는<br>현금으로 보내 드려요</p><a class="btn btn-primary" href="../../brand.html">웨일페이 시작하기</a></div>
+          <div class="phone-stage" aria-hidden="true"></div>
+        </article>
+        <article class="roller-slide slide is-blue" data-ms="9000">
+          <div class="slide-copy"><h2>임대인 동의 없이도<br>결제할 수 있어요</h2><p>받는 분 통장에는 일반 계좌이체처럼<br>현금으로 들어가요</p><a class="btn btn-primary" href="../../faq.html">자주 묻는 질문 보기</a></div>
+          <div class="pa-visual big-phone" aria-hidden="true"></div>
+        </article>
+        <article class="roller-slide slide is-dark">
+          <img class="slide-photo" src="../../images/banner/banner-transfer.jpg" alt="" style="object-position: 74% 50%">
+          <div class="slide-copy"><h2>주말에도 공휴일에도<br>당일 송금</h2><p>휴일에도 정해진 회차에 맞춰 보내 드려요</p><a class="btn btn-primary" href="../../notice.html">송금 시간 확인하기</a></div>
+        </article>
+        <article class="roller-slide slide is-orange">
+          <img class="slide-photo" src="../../images/banner/banner-points.jpg" alt="" style="object-position: 45% 50%">
+          <div class="slide-copy"><h2>첫 결제<br>이용료 우대</h2><p>결제할 때마다 포인트도 적립돼요</p><a class="btn btn-primary" href="../../login.html">첫 결제 시작하기</a></div>
+        </article>
+    <div class="roller-nav"></div>
+  </section>
+
+  <div class="pick-col">
+  <section class="box pick" aria-labelledby="pick-title">
+    <p class="eyebrow">카드로 낼 수 있는 비용 11가지</p>
+    <h2 class="card-title" id="pick-title">어떤 비용을 카드로 낼까요?</h2>
+    <ul class="cost-list">
+        <li><button type="button" data-sheet="rent"><img class="emo" src="images/icons/rent.png" alt=""><span><strong>임대료</strong><small>가장 많이 결제해요</small></span></button></li>
+        <li><button type="button" data-sheet="wage"><img class="emo" src="images/icons/wage.png" alt=""><span><strong>인건비</strong><small>매달</small></span></button></li>
+        <li><button type="button" data-sheet="fee"><img class="emo" src="images/icons/fee.png" alt=""><span><strong>관리비</strong><small>매달</small></span></button></li>
+        <li><button type="button" data-sheet="goods"><img class="emo" src="images/icons/goods.png" alt=""><span><strong>매입대금</strong><small>필요할 때</small></span></button></li>
+        <li><button type="button" data-sheet="academy"><img class="emo" src="images/icons/academy.png" alt=""><span><strong>학원비</strong><small>매달</small></span></button></li>
+        <li><button type="button" data-sheet="school"><img class="emo" src="images/icons/school.png" alt=""><span><strong>학교공과금</strong><small>매달</small></span></button></li>
+        <li><button type="button" data-sheet="deposit"><img class="emo" src="images/icons/deposit.png" alt=""><span><strong>보증금</strong><small>한 번</small></span></button></li>
+        <li><button type="button" data-sheet="interior"><img class="emo" src="images/icons/interior.png" alt=""><span><strong>인테리어</strong><small>한 번</small></span></button></li>
+        <li><button type="button" data-sheet="moving"><img class="emo" src="images/icons/moving.png" alt=""><span><strong>이사</strong><small>한 번</small></span></button></li>
+        <li><button type="button" data-sheet="cleaning"><img class="emo" src="images/icons/cleaning.png" alt=""><span><strong>청소비</strong><small>한 번</small></span></button></li>
+        <li><button type="button" data-sheet="broker"><img class="emo" src="images/icons/broker.png" alt=""><span><strong>중개수수료</strong><small>한 번</small></span></button></li>
+      </ul>
+    <a class="btn btn-text" href="../../required-documents.html">비용별 구비서류 전체 보기<svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="m6 3 5 5-5 5"/></svg></a>
+  </section>
+  <a class="btn btn-primary pick-pay" href="../../login.html">결제하기</a>
+  </div>
+
+  <!-- 2단: 결제 금액 계산기 (../../v3/common/js/calculator.js, 이용료율은 ../../v3/common/js/quote.js) -->
+  <form class="calc is-full" id="calc" aria-labelledby="calc-title" autocomplete="off">
+    <section class="box calc-form" aria-labelledby="calc-title">
+      <div class="calc-head"><h2 id="calc-title">카드로 내면 얼마일까요?</h2><p>보낼 금액만 넣으면 카드 결제 금액을 바로 알려 드려요</p></div>
+      <fieldset class="calc-types"><legend>어떤 비용인가요?</legend></fieldset>
+      <div>
+        <label class="calc-label" for="calc-amount">받는 분께 보낼 금액</label>
+        <div class="calc-amount"><button class="btn btn-weak" type="button" data-add="100000">+10만</button><button class="btn btn-weak" type="button" data-add="500000">+50만</button><button class="btn btn-weak" type="button" data-add="1000000">+100만</button><button class="btn btn-weak" type="button" data-add="0">지우기</button><input id="calc-amount" name="amount" type="text" inputmode="numeric" maxlength="13" value="1,500,000" placeholder="0"><b>원</b></div>
+      </div>
+      <div class="calc-split">
+        <fieldset class="calc-months"><legend>어떻게 낼까요?</legend><label class="pick-chip"><input type="radio" name="months" value="1" checked><span>일시불</span></label><label class="pick-chip"><input type="radio" name="months" value="2"><span>2개월</span></label><label class="pick-chip"><input type="radio" name="months" value="3"><span>3개월</span></label><label class="pick-chip"><input type="radio" name="months" value="6"><span>6개월</span></label><label class="pick-chip"><input type="radio" name="months" value="12"><span>12개월</span></label></fieldset>
+        <div role="group" aria-labelledby="calc-cards-label"><span class="calc-label" id="calc-cards-label">카드 나눠 내기</span><div class="calc-stepper"><button type="button" data-card="-1" aria-label="카드 한 장 줄이기">−</button><output data-out="cards"></output><button type="button" data-card="1" aria-label="카드 한 장 늘리기">+</button></div><input type="hidden" name="cards" value="1"></div>
+      </div>
+    </section>
+    <section class="box receipt" aria-label="계산 결과">
+      <p class="receipt-top"><b data-out="type"></b><span data-out="plan"></span></p>
+      <p class="receipt-label">카드 결제 금액</p>
+      <p class="receipt-total"><span data-out="total"></span><small>원</small></p>
+      <dl>
+        <div><dt>받는 분 입금액</dt><dd data-out="amount"></dd></div>
+        <div><dt>이용료 (<span data-out="rate"></span>)</dt><dd data-out="fee"></dd></div>
+        <div><dt>한 달에</dt><dd class="is-brand" data-out="monthly"></dd></div>
+        <div><dt data-out="perCardLabel"></dt><dd class="is-brand" data-out="perCard"></dd></div>
+      </dl>
+      <p class="receipt-note"><span data-out="rate"></span>로 계산한 금액이며 실제 이용료와 다를 수 있어요. 할부는 무이자 기준이에요.</p>
+      <a class="btn btn-primary" href="../../login.html">이 금액으로 시작하기</a>
+      <button class="calc-docs" type="button">필요한 서류 보기<svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="m6 3 5 5-5 5"/></svg></button>
+      <p class="sr-only" aria-live="polite" data-out="live"></p>
+    </section>
+  </form>
+
+  <!-- 3단: 동영상 + 사진 배너 -->
+  <div class="row-2 is-full">
+    <!-- 동영상 자리: data-video 의 파일과 아래 사진, 문구만 바꾸면 된다 (../../v4/pc/js/video.js) -->
+    <button class="video-card" type="button" data-video="../../v4/pc/video/payment-flow.mp4" aria-haspopup="dialog">
+      <img src="../../images/interview.jpg" alt="" loading="lazy">
+      <span class="video-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.500v13l11-6.500z"/></svg></span>
+      <span class="video-copy"><small>영상으로 보는 결제 흐름</small><strong>카드 결제부터 송금까지<br>23초면 볼 수 있어요</strong></span>
+    </button>
+    <a class="promo" href="../../info.html"><img class="promo-photo" src="../../images/banner/banner-review.jpg" alt="" loading="lazy"><small>예약 송금<svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="m6 3 5 5-5 5"/></svg></small><h2>납부일을 놓치지 않게<br>원하는 날짜에 송금</h2><p>한 번 등록하면 매달 이어져요</p></a>
+  </div>
+
+  <!-- 4단: 결제 흐름과 가이드 + 상담 · 보안 · 후기 -->
+  <div class="stack">
+    <section class="how" aria-labelledby="how-title">
+      <h2 id="how-title">계약을 한 번 등록하면 매달 결제와 송금이 이어져요</h2>
+      <ol><li><img class="emo" src="../../v2/images/emoji/contract.svg" alt=""><strong>계약 등록</strong><span>결제할 계약서를 올려요</span></li><li><img class="emo" src="../../v2/images/emoji/review.svg" alt=""><strong>서류 확인</strong><span>담당자가 확인해요</span></li><li><img class="emo" src="../../v2/images/emoji/card.svg" alt=""><strong>카드 결제</strong><span>승인된 계약을 결제해요</span></li><li><img class="emo" src="../../v2/images/emoji/send.svg" alt=""><strong>자동 송금</strong><span>받는 분께 송금돼요</span></li></ol>
+    </section>
+    <section class="benefits" aria-label="웨일페이 가이드">
+      <a class="benefit" href="../../faq.html"><span class="benefit-photo"><img src="../../images/hero/visual02.jpg" alt="공사 중인 매장" loading="lazy" style="object-position: 50% 78%"></span><strong>큰 비용은 나눠서<br>카드사 무이자 할부</strong><span>인테리어 잔금도 부담 없이 내요</span></a>
+      <a class="benefit" href="../../faq.html"><span class="benefit-photo"><img src="../../images/banner/banner-points.jpg" alt="카드 단말기에 카드를 대는 손" loading="lazy" style="object-position: 62% 50%"></span><strong>카드 한도에 맞춰<br>여러 카드로 나눠 결제</strong><span>나눠 결제해도 한 번에 송금돼요</span></a>
+      <a class="benefit" href="../../faq.html"><span class="benefit-photo"><img src="../../images/hero/visual01.jpg" alt="올려다본 건물 외벽" loading="lazy" style="object-position: 50% 60%"></span><strong>임대인 동의 없이도<br>받는 분은 현금 입금</strong><span>일반 계좌이체처럼 들어가요</span></a>
+    </section>
+    <a class="btn more" href="../../info.html">웨일페이 가이드 더보기</a>
+  </div>
+  <div class="stack">
+    <a class="info" href="../../faq.html"><img class="info-photo" src="../../images/banner/banner-transfer.jpg" alt="" loading="lazy" style="object-position: 84% 50%"><span class="pill">상담</span><h2>밤에도 주말에도<br>챗봇 상담</h2><p>365일 24시간<br>바로 물어보세요</p></a>
+    <a class="info" href="../../faq.html"><img class="info-photo" src="../../images/banner/banner-chat.jpg" alt="" loading="lazy" style="object-position: 47% 50%"><span class="pill">보안</span><h2>카드번호는<br>저장하지 않아요</h2><p>주민등록번호도<br>받지 않습니다</p></a>
+    <!-- 후기: 실제 후기를 받으면 별점 옆 이름, 제목, 본문을 바꾸고 '예시' 표시를 지운다 -->
+    <section class="info roller voice" aria-label="이용 후기">
+      <img class="info-photo" src="../../images/hero/visual03.jpg" alt="" loading="lazy" style="object-position: 50% 62%">
+      <span class="pill">후기 예시</span>
+      <div class="roller-slide voice-slide"><h2>후기 제목<br>예시 1</h2><p><span role="img" aria-label="별점 5점">★★★★★</span> 김*O</p></div>
+      <div class="roller-slide voice-slide"><h2>후기 제목<br>예시 2</h2><p><span role="img" aria-label="별점 5점">★★★★★</span> 이*O</p></div>
+      <div class="roller-slide voice-slide"><h2>후기 제목<br>예시 3</h2><p><span role="img" aria-label="별점 5점">★★★★★</span> 박*O</p></div>
+      <div class="roller-nav"></div>
+    </section>
+  </div>
+
+  <!-- 5단: 공지 · 고객센터 · 안내 -->
+  <div class="row-3 is-full">
+    <section class="box foot-box" aria-labelledby="news-title"><h2 id="news-title"><a href="../../notice.html">공지사항<svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="m6 3 5 5-5 5"/></svg></a></h2><ul class="foot-news"><li><a href="../../notice.html">웨일페이 서비스 오픈 안내</a></li><li><a href="../../notice.html">서류 제출 시 유의사항 안내</a></li></ul></section>
+    <section class="box foot-box" aria-labelledby="care-title"><h2 id="care-title">고객센터</h2><nav class="quick" aria-label="고객센터 메뉴"><a href="../../faq.html"><img class="emo" src="../../v2/images/emoji/review.svg" alt="">자주 묻는 질문</a><a href="../../faq.html"><img class="emo" src="../../v2/images/emoji/chat.svg" alt="">1:1 상담</a><a href="../../partnership.html"><img class="emo" src="../../v2/images/emoji/worker.svg" alt="">제휴문의</a></nav></section>
+    <section class="box foot-box roller" aria-label="이용 유의사항"><div class="roller-slide notice-slide"><strong>실제 거래만 결제돼요</strong><p>증빙으로 확인한 계약만 승인해요</p><img class="emo" src="../../v2/images/emoji/secure.svg" alt=""></div><div class="roller-slide notice-slide"><strong>받는 분 계좌로만 송금</strong><p>본인·지인 계좌 현금화는 안 돼요</p><img class="emo" src="../../v2/images/emoji/bank.svg" alt=""></div><div class="roller-slide notice-slide"><strong>신용카드만 쓸 수 있어요</strong><p>체크카드는 결제할 수 없어요</p><img class="emo" src="../../v2/images/emoji/card.svg" alt=""></div><div class="roller-slide notice-slide"><strong>대출이 아니라 이자 없이</strong><p>현금서비스나 카드론이 아니에요</p><img class="emo" src="../../v2/images/emoji/no-interest.svg" alt=""></div><div class="roller-slide notice-slide"><strong>결제할 때 한 번만 내요</strong><p>이용료 OO%, 추가 비용은 없어요</p><img class="emo" src="../../v2/images/emoji/receipt.svg" alt=""></div><div class="roller-nav"></div></section>
+  </div>
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <p class="footer-call">고객센터<b>OOOO-OOOO</b>1:1 상담<b>평일 09:00~18:00</b>챗봇<b>365일 24시간</b></p>
+    <div>
+      <nav aria-label="사이트 정보"><a href="../../company.html">회사소개</a><a href="../../terms.html">서비스 이용약관</a><a href="../../personal.html"><b>개인정보처리방침</b></a><a href="../../third-party.html">개인정보 3자 수집 고지</a><a href="../../partnership.html">제휴문의</a></nav>
+      <address>주식회사 OOO ㅣ 대표이사 : OOO ㅣ 사업자번호 : OOO-OO-OOOOO ㅣ 통신판매업신고번호 : 제 OOOO-OOOO-OOOO호<br>주소 : OOO ㅣ 이메일 문의 : OOO@OOO</address>
+    </div>
+    <span class="logo"><img src="images/logo.svg?v=2" width="168" height="32" alt="웨일즈페이"></span>
+  </div>
+</footer>
+
+<a class="fab" href="../../faq.html" aria-label="상담하기"><img class="emo" src="../../v2/images/emoji/chat.svg" alt=""></a>
+
+<dialog class="sheet" id="sheet" aria-labelledby="sheet-title">
+  <div class="sheet-head"><span class="list-ico" id="sheet-icon"></span><h2 id="sheet-title"></h2></div>
+  <ol class="sheet-list" id="sheet-list"></ol>
+  <p class="notice" id="sheet-note"></p>
+  <a class="btn btn-primary" href="../../login.html">결제하러 가기</a>
+  <button class="btn btn-weak btn-calc" id="sheet-calc" type="button">이 비용으로 금액 계산하기</button>
+  <button class="btn btn-text" id="sheet-close" type="button">닫기</button>
+</dialog>
+
+<!-- 동영상 창 (../../v4/pc/js/video.js) -->
+<dialog class="player" id="player" aria-label="웨일페이 결제 흐름 영상">
+  <video controls playsinline preload="none"></video>
+  <p class="player-error" role="alert" hidden>영상을 불러오지 못했어요. 잠시 후 다시 열어 주세요.</p>
+  <button class="player-close" type="button" aria-label="영상 닫기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19"/></svg></button>
+</dialog>
+</body>
+</html>

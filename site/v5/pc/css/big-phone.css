@@ -1,0 +1,15 @@
+/* 배너 2: v1 의 큰 휴대폰과 카드 (PC · 모바일 공용). 모양은 ../../../css/promo.css 의 .pa-*
+   크기(--phone-fit)와 자리는 화면별 css 가 정한다 */
+.big-phone {
+  /* promo.css 가 쓰는 v1 토큰 중 v2 tokens.css 에 없는 것 */
+  --on-primary: #FFFFFF;
+  --on-surface: var(--text-strong);
+  --muted-light: #AAAAAA;
+  --line: #E2E2E2;
+  --brand-dark-rgb: 0, 55, 49;
+  position: absolute;
+  height: 530px;
+}
+html[data-theme="night"] .big-phone { --brand-dark-rgb: 3, 6, 31; }
+.big-phone .pa-push-icon { background: none; }
+.big-phone .pa-push-icon img { width: 22px; height: 22px; }

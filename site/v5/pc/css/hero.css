@@ -1,0 +1,56 @@
+/* v5 1단: 첫 화면을 꽉 채우는 배너 + 비용 박스 + 결제하기 버튼
+   나머지 구역은 ../../../v4/pc/css 를 그대로 쓴다 */
+:root {
+  --hero-pad: 24px;
+  --hero-h: max(560px, calc(100dvh - var(--header-h) - var(--hero-pad) * 2));
+  /* 아래 @media 가 화면 높이에 맞춰 키운다 */
+  --phone-fit: .98;   /* 배너 2 의 큰 휴대폰 */
+  --iso-fit: 1.12;    /* 배너 1 의 비스듬한 휴대폰들 */
+  --iso-right: 244px; /* 배너 1 가운데 휴대폰의 중심, 오른쪽 끝에서부터 */
+}
+@media (min-height: 860px) { :root { --phone-fit: 1.1; --iso-fit: 1.26; } }
+@media (min-height: 940px) { :root { --phone-fit: 1.25; --iso-fit: 1.34; --iso-right: 220px; } }
+@media (min-height: 1060px) { :root { --phone-fit: 1.32; --iso-fit: 1.44; --iso-right: 196px; } }
+@media (min-height: 1280px) { :root { --iso-fit: 1.64; --iso-right: 150px; } }
+
+/* 헤더: 로고 높이 64. 헤더 전체 높이(162)는 그대로 두고, 메뉴는 로고와 아이콘 사이 가운데에 놓는다 */
+.gnb { height: 64px; margin-top: 15px; }
+.gnb-menu { position: static; gap: 48px; transform: none; }
+
+.main { padding-top: var(--hero-pad); }
+.hero-banner { height: var(--hero-h); }
+.phone-stage { --phone-scale: var(--iso-fit); --stage-x: calc(100% - var(--iso-right)); }
+/* 넘김 점: 휴대폰이나 사진 위에 놓여도 보이게 어두운 바탕을 깐다 */
+.hero-banner .roller-nav { left: 48px; bottom: 32px; padding: 4px 8px; border-radius: var(--r-full); background: rgba(13, 14, 15, .56); }
+.hero-banner .roller-nav .roller-dot::before { background: #FFFFFF; }
+.hero-banner .roller-nav .roller-dot:not([aria-current])::before { opacity: .5; }
+.hero-banner .roller-nav .roller-pause svg { fill: #FFFFFF; }
+
+/* ---------- 오른쪽: 비용 박스 + 결제하기 ---------- */
+.pick-col { display: flex; flex-direction: column; gap: 16px; height: var(--hero-h); }
+.pick-col .pick { flex: 1; min-height: 0; height: auto; }
+/* 비용 목록: 임대료 한 줄 + 2열 5줄이 남는 높이를 똑같이 나눠 가진다 */
+.cost-list { flex: 1; min-height: 0; display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1.35fr repeat(5, 1fr); gap: 8px; margin-top: 14px; }
+.cost-list li { min-height: 0; }
+.cost-list li:first-child { grid-column: 1 / -1; }
+.cost-list button { display: flex; align-items: center; gap: 8px; width: 100%; height: 100%; padding: 0 12px; border-radius: var(--r-small); background: var(--bg-page); text-align: left; transition: background .15s; }
+.cost-list button:hover { background: var(--bg-layer3); }
+.cost-list .emo { font-size: clamp(36px, 5.2vh, 56px); }
+.cost-list strong { display: block; font-size: 15px; line-height: 20px; font-weight: 700; letter-spacing: -.02em; white-space: nowrap; color: var(--text-strong); }
+.cost-list small { display: block; font-size: 12px; line-height: 16px; color: var(--text-neutral); }
+.cost-list li:first-child button { gap: 14px; padding: 0 16px; background: var(--whale-green-tint); }
+.cost-list li:first-child button:hover { background: var(--whale-green-tint-strong); }
+.cost-list li:first-child .emo { font-size: clamp(40px, 5.6vh, 60px); }
+.cost-list li:first-child strong { font-size: 18px; line-height: 24px; }
+.pick-pay { flex-shrink: 0; width: 100%; height: 64px; border-radius: var(--r-medium); font-size: 20px; font-weight: 800; }
+
+/* ---------- 배너 2: 큰 휴대폰 (모양은 big-phone.css) ---------- */
+.big-phone { right: 68px; top: 50%; transform: translateY(-50%) scale(var(--phone-fit)); transform-origin: right center; }
+
+/* ---------- 배너 3 · 4: 실사 ---------- */
+.slide-photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.slide.is-dark { background: #0D0E0F; }
+.slide.is-dark::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(0, 0, 0, .6), transparent 70%); }
+.slide.is-dark .slide-copy :is(h2, p) { color: #FFFFFF; }
+.slide.is-orange { background: #FB9A3C; }
+.slide.is-orange .slide-copy p { color: var(--text-strong); }

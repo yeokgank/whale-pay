@@ -1,0 +1,105 @@
+/* v5 모바일: ../../../v3/mobile/css/mobile.css 위에 바뀐 구역만 더한다. 색과 사진 부품은 v4, v5 PC 와 같다 */
+:root {
+  --hero-peek: 76px; /* 첫 화면 아래로 다음 구역 제목이 살짝 보이는 높이 */
+  --hero-h: clamp(460px, calc(100svh - 54px - 8px - var(--hero-peek)), 740px);
+  --phone-fit: .5;
+  --iso-fit: .8;
+}
+@media (min-height: 640px) { :root { --phone-fit: .6; } }
+@media (min-height: 700px) { :root { --phone-fit: .7; --iso-fit: .9; } }
+@media (min-height: 750px) { :root { --phone-fit: .8; } }
+@media (min-height: 820px) { :root { --phone-fit: .92; --iso-fit: 1; } }
+.logo img { display: block; }
+.header { padding-left: 20px; }
+@media (max-width: 359px) { .header { padding: 0 8px 0 16px; } .header .logo img { width: auto; height: 28px; } }
+
+/* ---------- 배너 ---------- */
+.banner-box { height: var(--hero-h); margin: 8px 16px 0; border-radius: var(--r-large); }
+.slide { padding: 28px 24px; }
+.slide-copy h2, .slide.is-mint .slide-copy h2 { font-size: 27px; line-height: 36px; }
+.slide-copy p { font-size: 15px; line-height: 22px; }
+.phone-stage { --phone-scale: var(--iso-fit); --stage-x: 58%; --stage-y: 57%; }
+.iso-phone.is-transfer { display: block; }
+.big-phone { left: 50%; bottom: 58px; transform: translateX(-54%) scale(var(--phone-fit)); transform-origin: 54% 100%; }
+.slide-photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.slide.is-dark { background: #0D0E0F; }
+.slide.is-dark .slide-photo { object-position: 85% 50%; }
+.slide.is-dark::after { content: ""; position: absolute; inset: 0; background: linear-gradient(rgba(0, 0, 0, .6), transparent 50%); }
+.slide.is-dark .slide-copy :is(h2, p) { color: #FFFFFF; }
+/* 카드 단말기가 글자와 겹치지 않게 사진을 아래 3/4 에만 두고 위쪽은 같은 주황으로 잇는다 */
+.slide.is-orange { background: #FFB25F; }
+.slide.is-orange .slide-photo { top: auto; bottom: 0; height: 78%; object-position: 59% 50%; -webkit-mask-image: linear-gradient(transparent, #000 22%); mask-image: linear-gradient(transparent, #000 22%); }
+.slide.is-orange .slide-copy p { color: var(--text-strong); }
+.banner-box .roller-nav { left: 50%; bottom: 14px; padding: 4px 8px; border-radius: var(--r-full); background: rgba(13, 14, 15, .56); transform: translateX(-50%); }
+.banner-box .roller-nav .roller-dot::before { background: #FFFFFF; }
+.banner-box .roller-nav .roller-dot:not([aria-current])::before { opacity: .5; }
+.banner-box .roller-nav .roller-pause svg { fill: #FFFFFF; }
+
+/* ---------- 비용 목록 + 결제하기 ---------- */
+.block { margin-left: 20px; margin-right: 20px; }
+.block.is-first { margin-top: 24px; }
+.cost-list { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 16px; }
+.cost-list li:first-child { grid-column: 1 / -1; }
+.cost-list button { display: flex; align-items: center; gap: 8px; width: 100%; height: 72px; padding: 0 12px; border-radius: var(--r-small); background: var(--bg-page); }
+.cost-list button:active { background: var(--bg-layer3); }
+.cost-list .emo { font-size: 46px; }
+.cost-list strong { display: block; font-size: 15px; line-height: 20px; letter-spacing: -.02em; white-space: nowrap; color: var(--text-strong); }
+.cost-list small { display: block; font-size: 12px; line-height: 16px; color: var(--text-neutral); }
+.cost-list li:first-child button { gap: 14px; height: 92px; padding: 0 16px; background: var(--whale-green-tint); }
+.cost-list li:first-child .emo { font-size: 64px; }
+.cost-list li:first-child strong { font-size: 18px; line-height: 26px; }
+.pick-pay { margin-top: 12px; font-size: 18px; font-weight: 800; }
+
+.calc-type-name { display: flex; align-items: center; gap: 8px; }
+.calc-type .emo { font-size: 40px; }
+
+/* ---------- 사진 · 동영상 카드 (부품 모양은 ../../../v4/pc/css/media.css) ---------- */
+.cards { display: grid; gap: 12px; }
+.video-card { height: 220px; }
+.video-card::after { background: linear-gradient(0deg, rgba(0, 0, 0, .68), transparent 75%); }
+.video-play { left: 20px; top: 20px; width: 52px; height: 52px; }
+.video-play svg { width: 28px; height: 28px; }
+.video-copy { inset: auto 20px 20px; }
+.video-copy strong { font-size: 21px; line-height: 29px; }
+.promo, .info { position: relative; display: block; height: 176px; padding: 22px 20px; border-radius: var(--r-medium); background: var(--bg-page); overflow: hidden; }
+.promo { background: var(--blue-weak); }
+.promo small { display: flex; align-items: center; gap: 4px; font-size: 14px; font-weight: 700; color: var(--text-strong); }
+.promo .chev { stroke: currentColor; }
+.promo h2, .info h2 { margin-top: 8px; font-size: 20px; line-height: 27px; }
+.promo p, .info p { margin-top: 6px; font-size: 14px; line-height: 20px; color: var(--text-neutral); }
+.promo-photo, .info-photo { width: 38%; }
+.info .pill { border-radius: var(--r-full); padding: 2px 9px; background: var(--text-strong); color: #FFFFFF; }
+.voice-slide { right: 38%; padding: 52px 0 0 20px; }
+.voice .roller-nav { left: 14px; bottom: 10px; }
+
+/* ---------- 결제 흐름: 세로 4단계 ---------- */
+.how { padding: 24px 20px; border-radius: var(--r-medium); background: var(--bg-page); }
+.how ol { display: grid; gap: 18px; margin-top: 18px; }
+.how li { display: grid; grid-template-columns: 48px 1fr; column-gap: 14px; align-items: center; }
+.how .emo { grid-row: 1 / 3; font-size: 44px; }
+.how strong { align-self: end; font-size: 16px; line-height: 22px; color: var(--text-strong); }
+.how span { align-self: start; color: var(--text-neutral); }
+
+/* ---------- 가이드: 옆으로 넘기는 사진 카드 ---------- */
+.benefits { display: flex; gap: 12px; margin: 14px -20px 0; padding: 0 20px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding: 20px; scrollbar-width: none; }
+.benefits::-webkit-scrollbar { display: none; }
+.benefit { flex: 0 0 72%; padding-bottom: 20px; border-radius: var(--r-medium); background: var(--bg-page); overflow: hidden; scroll-snap-align: start; }
+.benefit-photo { height: 170px; }
+.benefit strong { display: block; margin-top: 16px; padding: 0 18px; font-size: 16px; line-height: 23px; color: var(--text-strong); }
+.benefit > span:last-child { display: block; margin-top: 4px; padding: 0 18px; color: var(--text-neutral); }
+
+/* ---------- 유의사항 · 고객센터 ---------- */
+.foot-box { height: 132px; margin-top: 12px; border-radius: var(--r-medium); box-shadow: inset 0 0 0 1px var(--line-strong); }
+.notice-slide { padding: 22px 20px; }
+.notice-slide strong { display: block; font-size: 18px; line-height: 25px; color: var(--text-strong); }
+.notice-slide p { margin-top: 2px; color: var(--text-neutral); }
+.notice-slide .emo { position: absolute; right: 18px; bottom: 16px; font-size: 56px; }
+.foot-box .roller-nav { left: 14px; bottom: 12px; }
+.quick { display: grid; grid-template-columns: repeat(3, 1fr); margin-top: 12px; }
+.quick a { display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 12px 0; font-weight: 600; color: var(--text-normal); }
+.quick .emo { font-size: 38px; }
+.footer { padding-left: 20px; padding-right: 20px; }
+.awards { margin-left: -20px; margin-right: -20px; padding: 0 20px; }
+
+.player { width: 100vw; max-width: 100vw; border-radius: 0; overflow: visible; }
+.player-close { right: 12px; top: -56px; }
