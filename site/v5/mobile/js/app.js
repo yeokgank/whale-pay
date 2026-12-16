@@ -1,5 +1,5 @@
 import { initBigPhone } from '../../pc/js/big-phone.js?v=20261216-2';
-import { costIconUrl, initCostIcons } from '../../pc/js/cost-icons.js?v=20261216-4';
+import { costIconUrl, initCostIcons } from '../../pc/js/cost-icons.js?v=20261216-5';
 import { initCalculator } from '../../../v3/common/js/calculator.js?v=20261215-1';
 import { initRoller } from '../../../v3/common/js/roller.js?v=20261215-1';
 import { initSheet } from '../../../v3/common/js/sheet.js?v=20261215-1';

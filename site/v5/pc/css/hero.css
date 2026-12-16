@@ -54,3 +54,10 @@
 .slide.is-dark .slide-copy :is(h2, p) { color: #FFFFFF; }
 .slide.is-orange { background: #FB9A3C; }
 .slide.is-orange .slide-copy p { color: var(--text-strong); }
+
+/* ---------- 3D 아이콘 크기: 그림 둘레에 여백이 있어 v4 의 1.3배로 키운다 ---------- */
+.how .emo { margin-left: -6px; font-size: 57px; }
+.quick .emo { font-size: 44px; }
+.notice-slide .emo { top: 32px; font-size: 98px; }
+.fab .emo { font-size: 42px; }
+.iso-head .emo { font-size: 34px; }
