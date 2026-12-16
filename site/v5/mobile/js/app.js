@@ -1,3 +1,4 @@
+import { initBannerVideo } from '../../pc/js/banner-video.js?v=1';
 import { initBigPhone } from '../../pc/js/big-phone.js?v=20261216-2';
 import { costIconUrl, initCostIcons } from '../../pc/js/cost-icons.js?v=20261216-5';
 import { initCalculator } from '../../../v3/common/js/calculator.js?v=20261215-1';
@@ -23,4 +24,5 @@ initVideo();
 document.querySelectorAll('.roller').forEach(initRoller);
 initPhone(document.querySelector('.phone-stage')); // 멈춤 버튼을 roller 가 만든 뒤에 실행한다
 initBigPhone(document.querySelector('.big-phone'));
+initBannerVideo(document.querySelector('.wave-video'));
 initCostIcons();

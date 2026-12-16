@@ -1,3 +1,4 @@
+import { initBannerVideo } from './banner-video.js?v=1';
 import { initBigPhone } from './big-phone.js?v=20261216-2';
 import { initCostIcons } from './cost-icons.js?v=20261216-5';
 import { initCalculator } from '../../../v3/common/js/calculator.js?v=20261215-1';
@@ -23,4 +24,5 @@ initVideo();
 $$('.roller').forEach(initRoller);
 initPhone($('.phone-stage')); // 멈춤 버튼을 roller 가 만든 뒤에 실행한다
 initBigPhone($('.big-phone'));
+initBannerVideo($('.wave-video'));
 initCostIcons();

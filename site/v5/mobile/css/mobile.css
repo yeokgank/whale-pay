@@ -22,6 +22,9 @@
 .phone-stage { --phone-scale: var(--iso-fit); --stage-x: 58%; --stage-y: 57%; }
 .iso-phone.is-transfer { display: block; }
 .big-phone { left: 50%; bottom: 58px; transform: translateX(-54%) scale(var(--phone-fit)); transform-origin: 54% 100%; }
+/* 파도 영상: 위쪽 문구(138px)와 아래 넘김 점(34px) 사이에 맞춘다 */
+.slide.is-wave { --wave-w: min(100%, calc((var(--hero-h) - 172px) * 514 / 720)); }
+.wave-video { bottom: 34px; }
 .slide-photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .slide.is-dark { background: #0D0E0F; }
 .slide.is-dark .slide-photo { object-position: 85% 50%; }
