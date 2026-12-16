@@ -357,7 +357,7 @@ v4 에서 1단(메인 배너, 비용 박스)을 바꾼 시안입니다. 모바�
 - 1단 높이는 브라우저 화면에 맞춰 꽉 찹니다(최소 560px). 값은 `css/hero.css` 의 `--hero-h` 입니다.
 - 비용 박스는 임대료 한 줄과 2열 타일(`.cost-list`)이 남는 높이를 나눠 채웁니다. 배치 후보 3개는 `site/v5/pick/` 에 있습니다(A 채택).
 - 비용 박스 아래에 **결제하기** 버튼이 있습니다.
-- 배너 순서: 1 여러 대의 휴대폰(v4 와 같음), 2 v1 홈의 큰 휴대폰과 카드(`js/big-phone.js`, 모양은 `site/css/promo.css`), 3 휴대폰 속 파도 영상(`video/wave.mp4` 27초 반복, `js/banner-video.js`), 4·5 실사 사진.
+- 배너 순서: 1 여러 대의 휴대폰(v4 와 같음), 2 v1 홈의 큰 휴대폰과 카드(`js/big-phone.js`, 모양은 `site/css/promo.css`), 3 휴대폰 속 파도 영상(`video/wave.mp4` 30.5초 반복, `js/banner-video.js`), 4·5 실사 사진.
 - 비용 아이콘은 `images/icons/<비용 id>.png`(192px 3D 아이콘)입니다. 같은 이름으로 덮어쓰면 비용 박스, 계산기, 서류 창, 배너 휴대폰에 함께 바뀝니다. 임대료(상가)는 같은 스타일로 직접 렌더링한 것이고 512px 원본과 다른 후보는 `site/v5/rent/` 에 있습니다.
 - 비용 외 이모지 12개(`contract, review, card, send, faq, chat, partner, secure, bank, no-interest, receipt, fast`)도 같은 폴더의 3D 아이콘입니다. 메뉴·화살표·닫기·재생·별점은 선 아이콘 그대로입니다.
 - 3D 아이콘 시안은 `design/v5-icons3d/index.html` 에 있습니다(A 채택). 512px 원본은 `img/`, 쓰지 않은 버튼 아이콘 6개도 함께 있습니다. 다시 그릴 때는 `render/` 에서 `npm i` → `npx esbuild main.js --bundle --minify --outfile=b.js` → `node go.mjs <크롬 경로> 1024 260 card` 순서로 실행합니다.
