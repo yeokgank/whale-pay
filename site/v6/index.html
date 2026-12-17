@@ -1,0 +1,11 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>웨일페이 v6</title>
+  <!-- v6 는 PC 와 모바일을 따로 만든다. 화면 폭으로 나눠 보낸다 -->
+  <script>location.replace(matchMedia('(max-width: 1023px)').matches ? 'mobile/' : 'pc/');</script>
+</head>
+<body><a href="pc/">PC 화면 보기</a> <a href="mobile/">모바일 화면 보기</a></body>
+</html>

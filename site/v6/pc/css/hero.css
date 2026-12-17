@@ -1,0 +1,44 @@
+/* v6 1단: v5(../../../v5/pc/css/hero.css) 위에 크기만 바꾼다
+   배너와 비용 박스를 v4 높이(462)로 줄여 첫 화면에 계산기 제목과 안내 한 줄까지 보이게 한다 */
+:root {
+  --hero-below: 340px; /* 배너를 뺀 높이: 헤더 162 + 위 여백 24 + 계산기 안내 문구 끝까지 130 + 아래 여유 24 */
+  --hero-h: clamp(390px, calc(100dvh - var(--hero-below)), 462px);
+  --phone-fit: .74;
+  --iso-fit: 1;
+  --iso-right: 244px;
+}
+/* v5 가 화면 높이에 따라 키우는 값을 쓰지 않는다 */
+@media (min-height: 860px) { :root { --phone-fit: .74; --iso-fit: 1; --iso-right: 244px; } }
+
+.slide { padding: 48px 52px; }
+.hero-banner .roller-nav { left: 46px; bottom: 28px; }
+.big-phone { right: 64px; }
+
+/* ---------- 오른쪽: 비용 박스 + 결제하기 ---------- */
+.pick-col { gap: 12px; }
+.pick-col .pick { padding: 16px 18px 4px; }
+.pick .eyebrow { font-size: 13px; line-height: 18px; }
+.pick .card-title { margin-top: 0; font-size: 19px; line-height: 26px; }
+.pick .btn-text { height: 34px; }
+.cost-list { grid-template-rows: 1.2fr repeat(5, 1fr); gap: 6px; margin-top: 10px; }
+/* 한 칸이 낮아져 이름과 주기를 한 줄에 놓는다 */
+.cost-list button { gap: 6px; padding: 0 10px 0 8px; }
+.cost-list li:first-child button { gap: 10px; padding: 0 14px 0 10px; }
+.cost-list button > span { display: flex; flex: 1; align-items: baseline; justify-content: space-between; min-width: 0; }
+.cost-list strong { font-size: 14px; }
+.cost-list li:first-child strong { font-size: 16px; line-height: 22px; }
+.cost-list small { white-space: nowrap; }
+.cost-list .emo { font-size: 30px; }
+.cost-list li:first-child .emo { font-size: 38px; }
+.pick-pay { height: 56px; font-size: 18px; }
+
+/* 배율 125% 노트북처럼 낮은 화면(높이 730 안팎) */
+@media (max-height: 769px) {
+  :root { --phone-fit: .64; --iso-fit: .92; }
+  .pick-col .pick { padding-top: 12px; }
+  .cost-list { gap: 5px; margin-top: 8px; }
+  .cost-list .emo { font-size: 27px; }
+  .cost-list li:first-child .emo { font-size: 32px; }
+  .pick .btn-text { height: 30px; }
+  .pick-pay { height: 52px; }
+}

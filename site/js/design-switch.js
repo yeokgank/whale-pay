@@ -1,4 +1,4 @@
-/* 시안 선택 메뉴 (v1 ~ v5 공용)
+/* 시안 선택 메뉴 (v1 ~ v6 공용)
    버튼을 누르면 시안 목록이 열린다. 바깥을 누르거나 Esc 로 닫히는 것은 popover 기본 동작이다.
    모양은 css/theme.css 의 .design-link, .design-menu */
 (() => {
@@ -21,6 +21,13 @@
       views: [
         { folder: 'pc', path: 'v5/pc/?view=pc', desc: 'PC' },
         { folder: 'mobile', path: 'v5/mobile/', desc: '모바일' },
+      ],
+    },
+    {
+      id: 'v6',
+      views: [
+        { folder: 'pc', path: 'v6/pc/?view=pc', desc: 'PC' },
+        { folder: 'mobile', path: 'v6/mobile/', desc: '모바일' },
       ],
     },
   ];
