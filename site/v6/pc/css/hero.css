@@ -10,6 +10,10 @@
 /* v5 가 화면 높이에 따라 키우는 값을 쓰지 않는다 */
 @media (min-height: 860px) { :root { --phone-fit: .74; --iso-fit: 1; --iso-right: 244px; } }
 
+/* 헤더: 로고를 메뉴 글자(20px)에 맞춰 v4 와 같은 높이 40 으로 줄이고, 메뉴는 화면 가운데에 놓는다 */
+.header .logo img { width: auto; height: 40px; transform: translateY(-4px); } /* 고래 꼬리가 위로 솟은 만큼 올려 글자끼리 가운데를 맞춘다 */
+.gnb-menu { position: absolute; top: 10px; transform: translateX(-50%); }
+
 .slide { padding: 48px 52px; }
 .hero-banner .roller-nav { left: 46px; bottom: 28px; }
 .big-phone { right: 64px; }
